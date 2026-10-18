@@ -15,3 +15,4 @@
  state_faith_virtuous_traits: "[virtuous|E] [traits|E] to the [state_faith|E]"
  stagnation_phase_modifier_desc: "Fate of Byzantium $game_concept_struggle_phase_byzantium_stagnation$"
  decline_phase_modifier_desc: "Fate of Byzantium $game_concept_struggle_phase_byzantium_decline$"
+ child_prev_emperor_bonus: "Child of a previous Emperor"

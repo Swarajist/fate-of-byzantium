@@ -1,5 +1,11 @@
 ﻿# PLAYER ONLY - AI uses the two separate interactions below this ( Promote/Harm Candidacy)
 influence_candidacy_interaction = {
+	on_send = {
+		scope:actor = {
+			fate_of_byzantium_catalyst_influence_candidate_interaction_effect = yes
+		}
+	}
+	
 	icon = support_candidacy
 	category = interaction_category_succession
 	common_interaction = yes
@@ -28,7 +34,7 @@ influence_candidacy_interaction = {
 				every_house_member = {
 					limit = {
 						top_liege != this
-						government_allows = administrative
+						government_has_mechanic = administrative
 						top_liege = scope:actor.top_liege
 						any_valid_title_to_grant_trigger = {
 							CANDIDATE = this
@@ -43,7 +49,7 @@ influence_candidacy_interaction = {
 				every_courtier_or_guest = {
 					limit = {
 						top_liege != this
-						government_allows = administrative
+						government_has_mechanic = administrative
 						top_liege = scope:actor.top_liege
 						any_valid_title_to_grant_trigger = {
 							CANDIDATE = this
@@ -82,19 +88,17 @@ influence_candidacy_interaction = {
 				holder = { has_realm_law_flag = appointment_type_succession }
 			}
 		}
-		scope:recipient = { government_allows = administrative }
+		scope:recipient = { government_has_mechanic = administrative }
 	}
 	
 	is_available = {
 		is_ai = no
-		AND = {
-			NOT = { government_has_flag = government_has_merit }
-			government_allows = administrative
-		}
+		government_has_mechanic = administrative
+		NOT = { government_has_flag = government_has_merit }
 	}
 	
 	is_valid_showing_failures_only = {
-		scope:actor = { government_allows = administrative }
+		scope:actor = { government_has_mechanic = administrative }
 		trigger_if = {
 			limit = {
 				exists = scope:secondary_recipient
@@ -102,7 +106,7 @@ influence_candidacy_interaction = {
 			}
 			scope:secondary_recipient = {
 				is_independent_ruler = no
-				government_allows = administrative
+				government_has_mechanic = administrative
 				top_liege = scope:actor.top_liege
 			}
 		}
@@ -139,6 +143,26 @@ influence_candidacy_interaction = {
 						NOR = {
 							has_character_modifier = ep3_admin_renounce_throne_personal
 							house ?= { has_house_modifier = ep3_admin_renounce_throne_house }
+						}
+					}
+				}
+			}
+			# Block disfigured characters if we go for our top liege's primary title and their culture blocks disfigurement
+			scope:target = {
+				exists = holder
+				trigger_if = {
+					limit = {
+						holder = {
+							this = top_liege # I.e. is independent
+							primary_title = scope:target # We are going for their primary title specifically
+							culture = { has_cultural_parameter = physical_disfigurement_blocks_inheritance }
+						}
+					}
+					scope:secondary_recipient ?= {
+						custom_description = {
+							text = "byzantine_claimant_is_disfigured"
+							object = scope:secondary_recipient
+							valid_for_byz_succession_trigger = yes
 						}
 					}
 				}
@@ -391,7 +415,7 @@ influence_candidacy_interaction = {
 			# House Aspiration Service
 			if = {
 				limit = {
-					scope:actor.house ?= { has_house_power_parameter = service_house_cheaper_influence_candidacy_investments }
+					scope:actor.house ?= { has_house_aspiration_parameter = service_house_cheaper_influence_candidacy_investments }
 				}
 				add = {
 					value = scope:calculated_base_cost
@@ -411,6 +435,18 @@ influence_candidacy_interaction = {
 	}
 	
 	on_accept = {
+		if = {
+			limit = {
+				scope:target = {
+					this != holder.primary_title
+					OR = {
+						has_title_law = acclamation_succession_law
+						holder = { has_realm_law = acclamation_succession_law }
+					}
+				}
+			}
+			custom_tooltip = acclamation_succession_warning_tt
+		}
 		switch = {
 			trigger = yes
 			scope:as_much_as_needed_influence_option = {
@@ -661,16 +697,16 @@ influence_candidacy_interaction = {
 			}
 		}
 	}
-	
+}
+
+# AI ONLY - Interaction is referenced in code, please don't rename it used by AI from code
+support_candidacy_interaction = {
 	on_send = {
 		scope:actor = {
 			fate_of_byzantium_catalyst_influence_candidate_interaction_effect = yes
 		}
 	}
-}
-
-# AI ONLY - Interaction is referenced in code, please don't rename it used by AI from code
-support_candidacy_interaction = {
+	
 	icon = support_candidacy
 	common_interaction = yes
 	hidden = yes
@@ -705,21 +741,46 @@ support_candidacy_interaction = {
 				}
 			}
 		}
-		scope:recipient = { government_allows = administrative }
+		scope:recipient = { government_has_mechanic = administrative }
 	}
 	
 	is_available = {
-		is_ai = yes
 		NOT = { government_has_flag = government_has_merit }
+		is_ai = yes
 		
 		# admin rule is already checked in code, no need to duplicate in trigger here
 	}
 	
 	is_shown = {
-		scope:secondary_recipient = {
+		scope:secondary_recipient ?= {
 			top_liege != this
-			government_allows = administrative
-			top_liege = scope:actor.top_liege
+			government_has_mechanic = administrative
+			top_liege ?= scope:actor.top_liege
+			
+			# Don't promote lowborn or different-house candidates (lifted from ai_will_do factor = 0)
+			NOR = {
+				is_lowborn = yes
+				AND = {
+					exists = house
+					exists = scope:actor.house
+					house != scope:actor.house
+				}
+			}
+		}
+		
+		# Don't promote rivals (lifted from ai_will_do factor = 0)
+		NOT = { scope:actor = { has_relation_rival = scope:secondary_recipient } }
+		
+		# Respect gender-preference succession laws (lifted from ai_will_do factor = 0)
+		NOR = {
+			AND = {
+				scope:actor.top_liege ?= { has_realm_law = male_preference_law }
+				scope:secondary_recipient ?= { is_female = yes }
+			}
+			AND = {
+				scope:actor.top_liege ?= { has_realm_law = female_preference_law }
+				scope:secondary_recipient ?= { is_male = yes }
+			}
 		}
 	}
 	
@@ -1096,9 +1157,7 @@ support_candidacy_interaction = {
 	}
 	
 	# AI
-	# Interaction is used by AI in code, don't change the frequency
-	ai_frequency = 0
-	
+	# Interaction frequency determined by code, do not set frequency
 	ai_will_do = {
 		base = 5
 		
@@ -1110,12 +1169,12 @@ support_candidacy_interaction = {
 				}
 				current_heir ?= {
 					NOR = {
-						"appointment_candidate_accumulated_score(scope:target)" > 0
 						AND = {
 							exists = house
 							exists = scope:actor.house
 							house = scope:actor.house
 						}
+						"appointment_candidate_accumulated_score(scope:target)" > 0
 					}
 				}
 			}
@@ -1134,13 +1193,13 @@ support_candidacy_interaction = {
 			factor = 5
 		}
 		modifier = {
-			scope:secondary_recipient = {
+			scope:secondary_recipient ?= {
 				is_close_family_of = scope:actor
 			}
 			factor = 3
 		}
 		modifier = {
-			scope:secondary_recipient = {
+			scope:secondary_recipient ?= {
 				is_extended_family_of = scope:actor
 			}
 			factor = 1.5
@@ -1168,7 +1227,7 @@ support_candidacy_interaction = {
 		# Prefer unlanded relatives
 		modifier = {
 			scope:target.tier < tier_empire
-			scope:secondary_recipient = {
+			scope:secondary_recipient ?= {
 				is_ruler = no
 			}
 			factor = 2
@@ -1190,11 +1249,11 @@ support_candidacy_interaction = {
 		
 		# Try to avoid promoting the same candidate for multiple titles if they are winning a title already
 		modifier = {
-			scope:secondary_recipient = {
+			scope:secondary_recipient ?= {
 				any_heir_title = {
 					is_noble_family_title = no
 					holder = {
-						government_allows = administrative
+						government_has_mechanic = administrative
 					}
 				}
 			}
@@ -1214,7 +1273,7 @@ support_candidacy_interaction = {
 					"appointment_candidate_accumulated_score(scope:target)" > 0
 				}
 			}
-			scope:secondary_recipient = {
+			scope:secondary_recipient ?= {
 				exists = house
 				exists = scope:actor.house
 				house = scope:actor.house
@@ -1223,82 +1282,38 @@ support_candidacy_interaction = {
 			factor = 0
 		}
 		
-		# Don't promote rivals
-		modifier = {
-			scope:actor = {
-				has_relation_rival = scope:secondary_recipient
-			}
-			factor = 0
-		}
-		
-		# Don't promote a candidate if your house is first in line
+		# Don't outcompete our own house/candidate at the top, or someone we like in the top 3
 		modifier = {
 			scope:target = {
 				any_title_heir = {
-					exists = house
-					exists = scope:actor.house
-					house = scope:actor.house
+					save_temporary_scope_as = heir
 					scope:target = {
 						place_in_line_of_succession = {
-							target = prev
-							value = 1
-						}
-					}
-				}
-			}
-			factor = 0
-		}
-		
-		# Don't promote your candidate if they are first in line
-		modifier = {
-			scope:target = {
-				any_title_heir = {
-					this = scope:secondary_recipient
-					scope:target = {
-						place_in_line_of_succession = {
-							target = prev
-							value = 1
-						}
-					}
-				}
-			}
-			factor = 0
-		}
-		
-		# Don't promote lowborn or characters of a different house
-		modifier = {
-			NOT = { exists = scope:secondary_recipient.house }
-			factor = 0
-		}
-		modifier = {
-			exists = scope:secondary_recipient.house
-			exists = scope:actor.house
-			scope:actor.house != scope:secondary_recipient.house
-			factor = 0
-		}
-		
-		modifier = { # For now
-			scope:actor.top_liege = { has_realm_law = male_preference_law }
-			scope:secondary_recipient = { is_female = yes }
-			factor = 0
-		}
-		modifier = { # For now
-			scope:actor.top_liege = { has_realm_law = female_preference_law }
-			scope:secondary_recipient = { is_male = yes }
-			factor = 0
-		}
-		
-		# Don't outcompete someone you like
-		modifier = {
-			scope:target = {
-				any_title_heir = {
-					scope:target  = {
-						place_in_line_of_succession = {
-							target = prev
+							target = scope:heir
 							value <= 3
 						}
 					}
-					scope:actor = { has_any_good_relationship_with_character_trigger = { CHARACTER = prev } }
+					OR = {
+						AND = {
+							scope:target = {
+								place_in_line_of_succession = {
+									target = scope:heir
+									value = 1
+								}
+							}
+							OR = {
+								scope:heir = scope:secondary_recipient
+								AND = {
+									scope:heir = { exists = house }
+									exists = scope:actor.house
+									scope:heir.house = scope:actor.house
+								}
+							}
+						}
+						scope:actor = {
+							has_any_good_relationship_with_character_trigger = { CHARACTER = scope:heir }
+						}
+					}
 				}
 			}
 			factor = 0
@@ -1316,16 +1331,16 @@ support_candidacy_interaction = {
 			factor = 0
 		}
 	}
-	
+}
+
+# AI ONLY - Smear campaign against a character to reduce score
+harm_candidacy_interaction = {
 	on_send = {
 		scope:actor = {
 			fate_of_byzantium_catalyst_influence_candidate_interaction_effect = yes
 		}
 	}
-}
-
-# AI ONLY - Smear campaign against a character to reduce score
-harm_candidacy_interaction = {
+	
 	icon = harm_candidacy
 	common_interaction = yes
 	hidden = yes
@@ -1352,14 +1367,15 @@ harm_candidacy_interaction = {
 		}
 	}
 	
+	is_available = {
+		government_has_mechanic = administrative
+	}
+	
 	is_shown = {
-		scope:actor = {
-			government_allows = administrative
-		}
 		scope:secondary_recipient = {
 			top_liege != this
-			government_allows = administrative
-			top_liege = scope:actor.top_liege
+			government_has_mechanic = administrative
+			top_liege ?= scope:actor.top_liege
 		}
 	}
 	
@@ -1611,28 +1627,18 @@ harm_candidacy_interaction = {
 		}
 	}
 	
-	ai_targets = {
-		ai_recipients = scripted_relations
-		max = 10
-	}
-	
-	ai_frequency_by_tier = {
-		barony = 0
-		county = 48
-		duchy = 24
-		kingdom = 24
-		empire = 24
-		hegemony = 24
-	}
-	
-	ai_potential = {
-		influence > major_influence_value
-		government_allows = administrative
-		ai_honor <= 25
-	}
-	
+	# Interaction frequency determined by code, do not set frequency
 	ai_will_do = {
 		base = 0
+		# ai_potential is not evaluated on the code-driven path, so keep its gating here as hard-no guards.
+		modifier = {
+			factor = 0
+			scope:actor = { influence <= major_influence_value }
+		}
+		modifier = {
+			factor = 0
+			scope:actor = { ai_honor > 25 }
+		}
 		modifier = {
 			scope:actor = {
 				has_relation_rival = scope:secondary_recipient
@@ -1692,16 +1698,16 @@ harm_candidacy_interaction = {
 			factor = 0
 		}
 	}
-	
-	on_send = {
-		scope:actor = {
-			fate_of_byzantium_catalyst_influence_candidate_interaction_effect = yes
-		}
-	}
 }
 
 # Ask to Influence Candidacy/request support from another character
 request_appointment_support = {
+	on_send = {
+		scope:actor = {
+			fate_of_byzantium_catalyst_request_appointment_interaction_effect = yes
+		}
+	}
+	
 	category = interaction_category_succession
 	common_interaction = no
 	interface_priority = 175
@@ -1721,6 +1727,7 @@ request_appointment_support = {
 			desc = request_appointment_support_desc
 		}
 	}
+	notification_text = request_appointment_support_notification
 	
 	target_type = title
 	target_filter = actor_top_liege_de_jure_titles
@@ -1731,7 +1738,7 @@ request_appointment_support = {
 				limit = {
 					this != scope:recipient
 					is_alive = yes
-					government_allows = administrative
+					government_has_mechanic = administrative
 					# Check that they are still valid to be appointed
 					any_valid_title_to_grant_trigger = {
 						CANDIDATE = this
@@ -1749,7 +1756,7 @@ request_appointment_support = {
 					every_house_member = {
 						limit = {
 							this != scope:recipient
-							government_allows = administrative
+							government_has_mechanic = administrative
 							any_valid_title_to_grant_trigger = {
 								CANDIDATE = this
 								TOP_LIEGE = scope:actor.top_liege
@@ -1805,16 +1812,26 @@ request_appointment_support = {
 		}
 	}
 	
-	is_shown = {
-		scope:actor = {
-			NOT = { government_has_flag = government_has_merit }
-			government_allows = administrative
+	is_available = {
+		government_has_mechanic = administrative
+		NOT = { government_has_flag = government_has_merit }
+		trigger_if = {
+			limit = { is_ai = yes }
+			house ?= {
+				OR = {
+					is_powerful_family = yes
+					is_dominant_family = yes
+				}
+			}
 		}
+	}
+	
+	is_shown = {
 		scope:recipient = {
 			this != scope:actor
 			NOT = { government_has_flag = government_has_merit }
-			government_allows = administrative
-			top_liege = scope:actor.top_liege
+			government_has_mechanic = administrative
+			top_liege ?= scope:actor.top_liege
 		}
 	}
 	
@@ -1879,6 +1896,18 @@ request_appointment_support = {
 	send_options_exclusive = no
 	
 	on_accept = {
+		if = {
+			limit = {
+				scope:target = {
+					this != holder.primary_title
+					OR = {
+						has_title_law = acclamation_succession_law
+						holder = { has_realm_law = acclamation_succession_law }
+					}
+				}
+			}
+			custom_tooltip = acclamation_succession_warning_tt
+		}
 		scope:actor = {
 			if = {
 				limit = {
@@ -2159,6 +2188,7 @@ request_appointment_support = {
 			desc = requesting_my_title_reason
 		}
 		modifier = { # Don't support actor if there is a close family member within the top 3 candidates
+			exists = scope:recipient
 			scope:target ?= {
 				any_title_heir = {
 					scope:target ?= {
@@ -2471,15 +2501,6 @@ request_appointment_support = {
 		empire = 0
 		hegemony = 0
 	}
-	ai_potential = {
-		government_allows = administrative
-		house ?= {
-			OR = {
-				is_powerful_family = yes
-				is_dominant_family = yes
-			}
-		}
-	}
 	
 	ai_targets = {
 		ai_recipients = peer_vassals
@@ -2490,16 +2511,244 @@ request_appointment_support = {
 		ai_recipients = hooked_characters
 		max = 2
 	}
+}
+
+# Demand that a vassal switches to admin
+# Note: Do not rename or delete this interaction as its directly referred to in code
+demand_admin_interaction = {
+	category = interaction_category_vassal
+	icon = demand_admin_interaction
+	
+	ai_maybe = yes
+	ai_min_reply_days = 4
+	ai_max_reply_days = 9
+	can_send_despite_rejection = yes
+	ai_accept_negotiation = yes
+	popup_on_receive = yes
+	common_interaction = no
+	
+	#according to telemetry, practically never used
+	interface_priority = 0
+	
+	ai_targets = {
+		ai_recipients = vassals
+	}
+	ai_target_quick_trigger = {
+		adult = yes
+	}
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 12
+		kingdom = 12
+		empire = 12
+		hegemony = 12
+	}
+	
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:actor = { government_has_flag = government_is_japan_administrative }
+				}
+				desc = demand_admin_interaction_desc_japan
+			}
+			desc = demand_admin_interaction_desc
+		}
+	}
+	
+	is_available = {
+		government_has_mechanic = administrative
+		trigger_if = {
+			limit = { is_ai = yes }
+			is_adult = yes
+		}
+	}
+	
+	is_shown = {
+		scope:actor = {
+			trigger_if = {
+				limit = { is_ai = yes }
+				scope:recipient = { highest_held_title_tier >= tier_county }
+			}
+		}
+		scope:recipient = {
+			target_is_liege_or_above = scope:actor
+			is_ai = yes
+			is_landed = yes
+			is_ruler = yes
+			NOT = { has_same_government = scope:actor }
+		}
+	}
+	
+	cooldown_against_recipient = { years = 10 }
+	
+	is_valid_showing_failures_only = {
+		scope:recipient = {
+			NOT = { has_strong_hook = scope:actor }
+			is_at_war = no
+			trigger_if = {
+				limit = {
+					is_landed = no
+					exists = domicile
+				}
+				domicile.domicile_location.county.holder = { government_has_mechanic = administrative }
+			}
+			trigger_if = {
+				limit = { exists = confederation }
+				NOT = { scope:actor.confederation ?= confederation }
+			}
+			liege = scope:actor
+		}
+		scope:actor = { is_at_war = no }
+		custom_tooltip = {
+			text = cannot_take_overt_hostile_actions_against_diarch.tt
+			NOT = { scope:recipient ?= scope:actor.diarch }
+		}
+		custom_tooltip = {
+			text = demand_admin_tribal
+			NOT = {
+				scope:recipient = { government_has_flag = government_is_tribal }
+			}
+		}
+		custom_tooltip = {
+			text = clergy_unable_to_change_government_desc
+			NOT = {
+				scope:recipient = { holds_religious_office_trigger = yes }
+			}
+		}
+	}
+	
+	# Offer hereditary boost
+	send_option = {
+		is_valid = {
+			scope:recipient = { is_landed = yes }
+			custom_tooltip = {
+				text = demand_admin_hereditary_tt
+				scope:recipient.house ?= {
+					any_house_member = { count > 1 }
+				}
+			}
+			custom_tooltip = {
+				text = demand_admin_hereditary_exists_tt
+				NOT = { exists = scope:recipient.primary_title.var:petition_house_rights }
+			}
+		}
+		flag = hereditary
+		localization = demand_admin_hereditary
+	}
+	#Spend influence
+	send_option = {
+		flag = influence
+		is_valid = {
+			scope:actor.influence >= massive_influence_value
+		}
+		localization = SPEND_INFLUENCE
+	}
+	#Use hook
+	send_option = {
+		is_valid = {
+			scope:actor = { has_usable_hook = scope:recipient }
+		}
+		flag = hook
+		localization = SCHEME_HOOK
+	}
+	should_use_extra_icon = {
+		scope:actor = { has_usable_hook = scope:recipient }
+	}
+	extra_icon = "gfx/interface/icons/character_interactions/hook_icon.dds"
+	
+	send_options_exclusive = no
+	
+	auto_accept = {
+		custom_description = {
+			text = "spending_hook"
+			subject = scope:actor
+			object = scope:recipient
+			scope:hook = yes
+		}
+	}
 	
 	on_send = {
-		scope:actor = {
-			fate_of_byzantium_catalyst_request_appointment_interaction_effect = yes
+		scope:recipient = {
+			primary_title = { save_scope_as = demanded_administration }
+			trigger_event = {
+				id = demand_admin_override.0001
+				days = 5
+			}
 		}
+	}
+	
+	on_accept = {
+		show_as_tooltip = {
+			change_to_administrative_interaction_effect = yes
+		}
+		if = {
+			limit = {
+				scope:recipient = { is_ai = yes }
+			}
+			scope:recipient = {
+				set_variable = {
+					name = demand_admin_accepted_ai_block
+					value = scope:actor
+					years = 10
+				}
+			}
+		}
+	}
+	
+	on_decline = {
+		# In Japan, this starts a war
+		if = {
+			limit = {
+				scope:actor = { government_has_flag = government_is_japan_administrative }
+				scope:recipient = {
+					is_landed = yes
+					government_has_flag = government_is_japan_feudal
+				}
+			}
+			tgp_japan_demand_administrative_refusal_effect = yes
+		}
+		# Elsewhere it does not
+		else = {
+			scope:recipient = { custom_tooltip = demand_admin_interaction_vassal_refuses }
+		}
+	}
+	
+	ai_will_do = {
+		base = 100
+		modifier = {
+			factor = 0
+			scope:recipient = { highest_held_title_tier >= tier_county }
+			gold >= 300
+		}
+		modifier = {
+			factor = 0
+			scope:recipient = { highest_held_title_tier >= tier_duchy }
+			gold >= 600
+		}
+		modifier = {
+			factor = 0
+			scope:recipient = { highest_held_title_tier >= tier_kingdom }
+			gold >= 2000
+		}
+	}
+	
+	ai_accept = {
+		base = 0
+		japan_demand_admin_acceptance_modifier = yes
+		demand_admin_acceptance_modifier = yes
 	}
 }
 
 # Request a council position from your liege in exchange for influence
 request_council_interaction = {
+	on_send = {
+		scope:actor = {
+			fate_of_byzantium_catalyst_request_council_interaction_effect = yes
+		}
+	}
+	
 	category = interaction_category_vassal
 	interface_priority = 119 #listed right after force_onto_council
 	icon = council
@@ -2546,16 +2795,30 @@ request_council_interaction = {
 		influence = admin_council_cost_value
 	}
 	
+	is_available = {
+		# Admin only
+		government_has_mechanic = administrative
+		trigger_if = {
+			limit = { is_ai = yes }
+			is_councillor = no
+			top_liege != this
+			liege ?= {
+				is_at_war = no
+				NOT = { has_character_flag = refused_council_request }
+			}
+		}
+		# Except for Merit based realms - they should compete with merit and score instead
+		liege ?= {
+			tgp_has_access_to_ministry_trigger = no
+		}
+	}
+	
 	is_shown = {
 		scope:actor = {
 			liege ?= scope:recipient
-			# Admin only
-			government_allows = administrative
-			# Except for Merit based realms - they should compete with merit and score instead
-			NOT = { government_allows = merit }
 		}
 		scope:recipient = {
-			government_allows = administrative
+			government_has_mechanic = administrative
 			this != scope:actor
 		}
 		trigger_if = {
@@ -2572,16 +2835,11 @@ request_council_interaction = {
 			NOT = {
 				is_at_war_with = scope:recipient
 			}
-			NOT = {
-				is_councillor = yes
-			}
+			is_councillor = no
 			NAND = {
 				has_council_position = councillor_court_chaplain
-				faith = {
-					OR = {
-						has_doctrine = doctrine_clerical_succession_temporal_fixed_appointment
-						has_doctrine = doctrine_clerical_succession_spiritual_fixed_appointment
-					}
+				rite = {
+					rite_has_parameter = clerical_appointment_fixed
 				}
 			}
 			tgp_is_ceremonial_liege_trigger = no
@@ -2630,17 +2888,7 @@ request_council_interaction = {
 			if = {
 				limit = {
 					scope:target.councillor.primary_title ?= {
-						OR = {
-							this = title:e_minister_chancellor
-							this = title:e_minister_censor
-							this = title:e_minister_grand_marshal
-							this = title:e_minister_of_personnel
-							this = title:e_minister_of_revenue
-							this = title:e_minister_of_rites
-							this = title:e_minister_of_war
-							this = title:e_minister_of_justice
-							this = title:e_minister_of_works
-						}
+						tgp_is_minister_title = yes
 					}
 					scope:recipient = {
 						NOT = { has_appointment_level_for_title = scope:target.councillor.primary_title }
@@ -2658,7 +2906,7 @@ request_council_interaction = {
 					}
 				}
 			}
-			stress_impact = { content = minor_stress_impact_gain }
+			stress_and_fulfillment_impact = { content = minor_stress_impact_gain }
 		}
 		scope:recipient = {
 			assign_council_task = {
@@ -2784,15 +3032,6 @@ request_council_interaction = {
 					}
 				}
 			}
-		}
-	}
-	
-	ai_potential = {
-		top_liege != this
-		is_councillor = no
-		liege ?= {
-			NOT = { has_character_flag = refused_council_request }
-			is_at_war = no
 		}
 	}
 	
@@ -3004,12 +3243,6 @@ request_council_interaction = {
 			desc = AI_DIFFERENCE_INFLUENCE
 		}
 	}
-	
-	on_send = {
-		scope:actor = {
-			fate_of_byzantium_catalyst_request_council_interaction_effect = yes
-		}
-	}
 }
 
 # Affect Governor's performance / Bolster Governance
@@ -3019,6 +3252,7 @@ boost_efficiency_interaction = {
 	icon = icon_boost_efficiency
 	interface_priority = 19
 	popup_on_receive = yes
+	common_interaction = no
 	
 	ai_targets = {
 		ai_recipients = peer_vassals
@@ -3039,13 +3273,26 @@ boost_efficiency_interaction = {
 	
 	desc = boost_efficiency_interaction_desc
 	
+	is_available = {
+		trigger_if = {
+			limit = { is_ai = yes }
+			government_has_mechanic = administrative
+			top_liege ?= {
+				any_vassal = {
+					is_governor = yes
+					this != root
+				}
+			}
+		}
+	}
+	
 	is_shown = {
-		scope:actor = { government_allows = administrative }
+		scope:actor = { government_has_mechanic = administrative }
 		scope:recipient = {
-			government_allows = administrative
+			government_has_mechanic = administrative
 			this != scope:actor
 			is_governor = yes
-			top_liege = scope:actor.top_liege
+			top_liege ?= scope:actor.top_liege
 		}
 	}
 	
@@ -3111,17 +3358,26 @@ boost_efficiency_interaction = {
 	
 	cost = {
 		influence = {
-			value = minor_influence_value
+			value = {
+				value = minor_influence_value
+				desc = BASE
+			}
 			if = {
 				limit = { scope:influence_boost = yes }
-				add = scope:recipient.medium_influence_value
+				add = {
+					value = scope:recipient.medium_influence_value
+					desc = influence_boost_desc
+				}
 			}
 		}
 		gold = {
 			value = 0
 			if = {
 				limit = { scope:gold_boost = yes }
-				add = scope:recipient.medium_gold_value
+				add = {
+					value = scope:recipient.medium_gold_value
+					desc = gold_boost_desc
+				}
 			}
 		}
 	}
@@ -3178,16 +3434,6 @@ boost_efficiency_interaction = {
 				boost_governor_efficiency_duel_effect = { SKILL = intrigue }
 			}
 			fallback = { boost_governor_efficiency_success_effect = yes } # Non-duel options always succeed
-		}
-	}
-	
-	ai_potential = {
-		government_allows = administrative
-		top_liege = {
-			any_vassal = {
-				is_governor = yes
-				this != root
-			}
 		}
 	}
 	
@@ -3297,7 +3543,7 @@ damage_efficiency_interaction = {
 	ai_frequency_by_tier = {
 		barony = 0
 		county = 72
-		duchy = 36
+		duchy = 48
 		kingdom = 36
 		empire = 36
 		hegemony = 36
@@ -3305,12 +3551,25 @@ damage_efficiency_interaction = {
 	
 	desc = damage_efficiency_interaction_desc
 	
+	is_available = {
+		trigger_if = {
+			limit = { is_ai = yes }
+			government_has_mechanic = administrative
+			top_liege ?= {
+				any_vassal = {
+					is_governor = yes
+					this != root
+				}
+			}
+		}
+	}
+	
 	is_shown = {
-		scope:actor = { government_allows = administrative }
+		scope:actor = { government_has_mechanic = administrative }
 		scope:recipient = {
 			is_governor = yes
 			this != scope:actor
-			top_liege = scope:actor.top_liege
+			top_liege ?= scope:actor.top_liege
 		}
 	}
 	
@@ -3376,17 +3635,26 @@ damage_efficiency_interaction = {
 	
 	cost = {
 		influence = {
-			value = minor_influence_gain
+			value = {
+				value = minor_influence_gain
+				desc = BASE
+			}
 			if = {
 				limit = { scope:influence_damage = yes }
-				add = scope:recipient.medium_influence_gain
+				add = {
+					value = scope:recipient.medium_influence_gain
+					desc = influence_damage_desc
+				}
 			}
 		}
 		gold = {
 			value = 0
 			if = {
 				limit = { scope:gold_damage = yes }
-				add = scope:recipient.medium_gold_value
+				add = {
+					value = scope:recipient.medium_gold_value
+					desc = gold_damage_desc
+				}
 			}
 		}
 	}
@@ -3443,16 +3711,6 @@ damage_efficiency_interaction = {
 				damage_governor_efficiency_duel_effect = { SKILL = intrigue }
 			}
 			fallback = { damage_governor_efficiency_success_effect = yes } # Non-duel options always succeed
-		}
-	}
-	
-	ai_potential = {
-		government_allows = administrative
-		top_liege = {
-			any_vassal = {
-				is_governor = yes
-				this != root
-			}
 		}
 	}
 	
@@ -3543,6 +3801,514 @@ damage_efficiency_interaction = {
 	}
 }
 
+# Emperor fires Governor - AKA Depose Governor/depose_governor
+governor_removal_interaction = {
+	category = interaction_category_succession
+	filter_tags = { admin_governor }
+	icon = icon_governor_removal
+	common_interaction = no
+	desc = governor_removal_interaction_desc
+	greeting = negative
+	notification_text = GOVERNOR_REMOVAL_NOTIFICATION_TEXT
+	popup_on_receive = yes
+	pause_on_receive = yes
+	cooldown_against_recipient = { years = 5 }
+	
+	auto_accept = yes
+	
+	is_available = {
+		government_has_mechanic = administrative
+		top_liege ?= this
+		trigger_if = {
+			limit = { is_ai = yes }
+			influence > massive_influence_value
+			is_at_war = no # Don't spend influence when at war in case troops are needed
+		}
+	}
+	
+	is_shown = {
+		scope:recipient = {
+			this != scope:actor
+			is_governor = yes
+			is_vassal_of = scope:actor
+		}
+	}
+	
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			NOT = { is_at_war_with = scope:recipient }
+			any_vassal = {
+				is_governor = yes
+			}
+			is_imprisoned = no
+		}
+		scope:recipient = {
+			trigger_if = {
+				limit = {
+					scope:actor = {
+						has_realm_law_flag = celestial_retirement_law
+					}
+				}
+				tgp_is_above_retirement_age_trigger = {
+					REALM_OWNER = scope:actor
+				}
+			}
+		}
+	}
+	
+	is_highlighted = {
+		scope:recipient ?= {
+			any_held_title = {
+				current_heir ?= {
+					OR = {
+						scope:actor ?= this
+						is_close_family_of = scope:actor
+					}
+				}
+			}
+		}
+	}
+	
+	highlighted_reason = HIGHLIGHTED_GOVERNOR_REMOVAL_HEIR
+	
+	can_send = {
+		scope:recipient != scope:actor
+		custom_tooltip = {
+			text = demand_governor_removal_dominant_family_tt
+			scope:recipient.house ?= { is_dominant_family = no }
+		}
+	}
+	
+	cost = {
+		influence = {
+			value = 0
+			if = {
+				limit = { exists = scope:recipient }
+				scope:recipient ?= {
+					if = {
+						limit = {
+							any_held_title = {
+								title_tier = kingdom
+								is_landless_type_title = no
+								is_noble_family_title = no
+							}
+						}
+						add = {
+							every_held_title = {
+								title_tier = kingdom
+								limit = {
+									is_landless_type_title = no
+									is_noble_family_title = no
+								}
+								add = {
+									value = scope:recipient.massive_influence_value
+									multiply = 3
+								}
+							}
+							desc = GOVERNOR_RESIGNATION_KINGDOM_COST
+						}
+					}
+					else_if = {
+						limit = {
+							any_held_title = {
+								title_tier = duchy
+								is_landless_type_title = no
+								is_noble_family_title = no
+							}
+						}
+						add = {
+							every_held_title = {
+								title_tier = duchy
+								limit = {
+									is_landless_type_title = no
+									is_noble_family_title = no
+								}
+								add = scope:recipient.massive_influence_value
+							}
+							desc = GOVERNOR_RESIGNATION_DUCHY_COST
+						}
+					}
+					if = {
+						limit = { house ?= { is_powerful_family = yes } }
+						add = {
+							value = scope:recipient.massive_influence_value
+							desc = GOVERNOR_RESIGNATION_POWERFUL_COST
+						}
+					}
+					else_if = {
+						limit = { house ?= { is_dominant_family = yes } }
+						add = {
+							value = scope:recipient.monumental_influence_value
+							desc = GOVERNOR_RESIGNATION_DOMINANT_COST
+						}
+					}
+					if = {
+						limit = {
+							scope:actor = { is_ai = no } # This cost is only for players due to performance reasons
+						}
+						if = {
+							limit = {
+								scope:recipient.governor_efficiency != 1
+							}
+							add = {
+								value = -100
+								add = {
+									value = scope:recipient.governor_efficiency
+									multiply = 100
+								}
+								desc = GOVERNOR_RESIGNATION_EFFICIENCY_COST
+							}
+						}
+					}
+					if = {
+						limit = {
+							influence_level != 1
+						}
+						add = {
+							value = {
+								value = influence_level
+								subtract = 1
+							}
+							multiply = 50
+							desc = GOVERNOR_RESIGNATION_INFLUENCE_LEVEL_COST
+						}
+					}
+				}
+				scope:actor = {
+					if = {
+						limit = { has_revoke_title_reason = scope:recipient }
+						multiply = {
+							value = 0.5
+							desc = temporal_condemnation_got_revoke_reason # Reused loc
+						}
+					}
+				}
+				scope:recipient = {
+					if = {
+						limit = {
+							scope:actor = {
+								has_realm_law_flag = celestial_retirement_law
+							}
+							tgp_is_above_retirement_age_trigger = { REALM_OWNER = scope:actor }
+						}
+						multiply = {
+							value = 0.05
+							desc = recipient_above_retirement_age_desc
+						}
+					}
+				}
+			}
+		}
+	}
+	
+	on_accept = {
+		scope:actor = {
+			if = {
+				limit = {
+					has_realm_law_flag = celestial_retirement_law
+					scope:recipient = { tgp_is_above_retirement_age_trigger = { REALM_OWNER = scope:actor } }
+					has_treasury = yes
+				}
+				save_scope_value_as = {
+					name = force_retirement_treasury_cost
+					value = scope:recipient.medium_treasury_value
+				}
+				pay_treasury_to_gold = {
+					target = scope:recipient
+					value = scope:force_retirement_treasury_cost
+				}
+			}
+		}
+		scope:recipient = {
+			if = {
+				limit = {
+					house ?= {
+						OR = {
+							is_powerful_family = yes
+							is_dominant_family = yes
+						}
+					}
+					can_set_relation_rival_trigger = { CHARACTER = scope:actor }
+				}
+				progress_towards_rival_effect = {
+					REASON = rival_deposed_governor
+					CHARACTER = scope:actor
+					OPINION = 0
+				}
+			}
+			add_opinion = {
+				target = scope:actor
+				modifier = demanded_my_resignation_opinion
+			}
+			custom_tooltip = demanded_my_resignation_house_tt
+			hidden_effect = {
+				house ?= {
+					if = {
+						limit = {
+							this != scope:actor.house
+						}
+						every_house_member = {
+							custom = custom.every_house_member_secondary_recipient
+							limit = {
+								is_ai = yes
+								this != scope:recipient
+							}
+							if = {
+								limit = {
+									house = {
+										OR = {
+											is_powerful_family = yes
+											is_dominant_family = yes
+										}
+									}
+								}
+								add_opinion = {
+									target = scope:actor
+									modifier = demanded_my_house_members_resignation_opinion
+									opinion = -20
+								}
+							}
+							else = {
+								add_opinion = {
+									target = scope:actor
+									modifier = demanded_my_house_members_resignation_opinion
+									opinion = -15
+								}
+							}
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					any_held_title = {
+						is_noble_family_title = no
+						current_heir ?= {
+							NOR = {
+								this = scope:actor
+								AND = {
+									exists = scope:recipient.house
+									house ?= scope:recipient.house
+								}
+								has_relation_friend = scope:recipient
+								has_relation_best_friend = scope:recipient
+								is_allied_to = scope:recipient
+								has_relation_soulmate = scope:recipient
+								is_spouse_of = scope:recipient
+								is_close_family_of = scope:recipient
+							}
+							opinion = {
+								target = scope:recipient
+								value <= 40
+							}
+						}
+					}
+				}
+				every_held_title = {
+					limit = {
+						is_noble_family_title = no
+						current_heir ?= {
+							NOR = {
+								this = scope:actor
+								AND = {
+									exists = scope:recipient.house
+									house ?= scope:recipient.house
+								}
+								has_relation_friend = scope:recipient
+								has_relation_best_friend = scope:recipient
+								is_allied_to = scope:recipient
+								has_relation_soulmate = scope:recipient
+								is_spouse_of = scope:recipient
+								is_close_family_of = scope:recipient
+							}
+							opinion = {
+								target = scope:recipient
+								value <= 40
+							}
+						}
+					}
+					current_heir = {
+						add_to_list = deposed_title_heirs
+					}
+				}
+				every_in_list = {
+					list = deposed_title_heirs
+					add_opinion = {
+						target = scope:actor
+						modifier = deposed_predecessor_opinion
+					}
+				}
+			}
+			trigger_event = ep3_interactions_events.0630
+			show_as_tooltip = {
+				governor_resignation_title_transfer_effect = yes
+				# Create tooltips
+				every_held_title = {
+					limit = {
+						is_landless_type_title = no
+						is_noble_family_title = no
+						save_temporary_scope_as = liege_title
+						NOT = {
+							scope:resigner = {
+								any_held_title = { is_de_jure_liege_or_above_target = scope:liege_title }
+							}
+						}
+					}
+					save_scope_as = landed_title
+					current_heir = { save_scope_as = next_candidate }
+					if = {
+						limit = { tier >= scope:recipient.main_administrative_tier }
+						scope:next_candidate = { custom_tooltip = force_governor_removal_interaction_pass_effect_tt }
+					}
+				}
+			}
+		}
+	}
+	
+	on_decline = {
+		scope:recipient = {
+			add_opinion = {
+				target = scope:actor
+				modifier = demanded_my_resignation_opinion
+			}
+		}
+		scope:actor = {
+			send_interface_toast = {
+				title = demand_governor_resignation_declined_toast
+				type = event_toast_effect_bad
+				left_icon = scope:recipient
+				revocation_tyranny_effect = { VASSAL = scope:recipient }
+				title_revocation_stress_effect = { VASSAL = scope:recipient }
+			}
+		}
+		war_for_revoke_effect = {
+			LIEGE = scope:actor
+			REBEL = scope:recipient
+		}
+		scope:actor = {
+			if = {
+				limit = { has_realm_law_flag = vassal_refusal_is_treason }
+				add_opinion = {
+					target = scope:recipient
+					modifier = treasonous_revoke_refusal
+				}
+			}
+		}
+	}
+	
+	send_option = {
+		is_valid = {
+			scope:actor = { has_usable_hook = scope:recipient }
+		}
+		flag = hook
+		localization = GENERIC_SPEND_A_HOOK
+	}
+	should_use_extra_icon = {
+		scope:actor = { has_usable_hook = scope:recipient }
+	}
+	extra_icon = "gfx/interface/icons/character_interactions/hook_icon.dds"
+	
+	send_options_exclusive = no
+	
+	can_be_blocked = {
+		custom_description = { #Hook from Recipient can counteract, but only if Actor is not forcing the action via Strong Hook.
+			text = "spending_hook"
+			subject = scope:recipient
+			object = scope:actor
+			scope:recipient = { has_hook = scope:actor }
+			NAND = {
+				scope:hook = yes
+				scope:actor = { has_strong_hook = scope:recipient }
+			}
+		}
+	}
+	
+	on_blocked_effect = {
+		scope:recipient = {
+			remove_hook = { target = scope:actor }
+		}
+	}
+	
+	# AI
+	ai_targets = {
+		ai_recipients = vassals
+	}
+	
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 36
+		duchy = 6
+		kingdom = 6
+		empire = 6
+		hegemony = 6
+	}
+	
+	ai_will_do = {
+		base = -10
+		modifier = {
+			scope:actor.house = scope:recipient.house
+			add = -50
+		}
+		modifier = {
+			scope:actor = { has_relation_rival = scope:recipient }
+			add = 30
+		}
+		modifier = { # Get rid of bad governors, but there is no point if the heir is worse
+			scope:recipient = {
+				governor_efficiency <= 0.7
+				governor_efficiency < scope:recipient.primary_heir.governor_efficiency
+			}
+			add = 10
+		}
+		modifier = {
+			scope:recipient = {
+				is_a_faction_member = yes
+			}
+			add = 20
+		}
+		modifier = {
+			scope:recipient = {
+				governor_efficiency >= 1.25
+			}
+			add = -10
+		}
+		modifier = {
+			scope:recipient = {
+				has_trait = loyal
+			}
+			add = -10
+		}
+		modifier = {
+			scope:recipient = {
+				has_trait = disloyal
+			}
+			add = 5
+		}
+		modifier = {
+			scope:recipient = {
+				is_allied_to = scope:actor
+			}
+			add = -100
+		}
+		modifier = {
+			scope:recipient = {
+				any_held_title = {
+					current_heir ?= {
+						house = scope:actor.house
+						this != scope:actor
+					}
+				}
+			}
+			add = 10
+		}
+		opinion_modifier = { # Opinion Factor
+			who = scope:actor
+			opinion_target = scope:recipient
+			multiplier = -0.25
+		}
+	}
+}
+
 # Demand Emperor/liege fires target Governor - AKA Request Retirement/request_retirement
 force_governor_removal_interaction = {
 	category = interaction_category_succession
@@ -3567,7 +4333,7 @@ force_governor_removal_interaction = {
 	is_shown = {
 		scope:secondary_recipient ?= {
 			is_governor = yes
-			top_liege = scope:actor.top_liege
+			top_liege ?= scope:actor.top_liege
 			NOR = {
 				this = scope:actor
 				this = scope:recipient
@@ -4078,6 +4844,7 @@ force_governor_removal_interaction = {
 	}
 	
 	is_available = {
+		government_has_mechanic = administrative
 		trigger_if = {
 			limit = {
 				is_ai = yes
@@ -4085,8 +4852,7 @@ force_governor_removal_interaction = {
 			influence > massive_influence_value
 		}
 		top_liege != this
-		government_allows = administrative
-		top_liege ?= { government_allows = administrative }
+		top_liege ?= { government_has_mechanic = administrative }
 	}
 	
 	ai_accept = {
@@ -4314,6 +5080,12 @@ force_governor_removal_interaction = {
 
 # Force Step Down - AKA Force Retirement
 force_step_down_interaction = {
+	on_send = {
+		scope:actor = {
+			fate_of_byzantium_catalyst_force_retirement_interaction_effect = yes
+		}
+	}
+	
 	icon = icon_force_to_step_down
 	common_interaction = no
 	interface_priority = 135
@@ -4366,16 +5138,28 @@ force_step_down_interaction = {
 		hegemony = 0
 	}
 	
+	is_available = {
+		government_has_mechanic = administrative
+		trigger_if = {
+			limit = { is_ai = yes }
+			highest_held_title_tier >= tier_duchy
+			NOT = {
+				any_scheme = {
+					is_scheme_category = political
+				}
+			}
+		}
+		top_liege != this
+	}
+	
 	is_shown = {
 		scope:actor = {
-			government_allows = administrative
-			top_liege != this
 			this != scope:recipient
 		}
 		scope:recipient = {
-			government_allows = administrative
+			government_has_mechanic = administrative
 			is_governor = yes
-			top_liege = scope:actor.top_liege
+			top_liege ?= scope:actor.top_liege
 		}
 	}
 	
@@ -4730,17 +5514,6 @@ force_step_down_interaction = {
 		}
 	}
 	
-	ai_potential = {
-		NOT = {
-			any_scheme = {
-				is_scheme_category = political
-			}
-		}
-		government_allows = administrative
-		top_liege != this
-		highest_held_title_tier >= tier_duchy
-	}
-	
 	ai_will_do = {
 		base = -200
 		
@@ -4855,12 +5628,6 @@ force_step_down_interaction = {
 			}
 			is_in_same_movement_as = { TARGET = scope:recipient }
 			NOT = { has_relation_rival = scope:recipient }
-		}
-	}
-	
-	on_send = {
-		scope:actor = {
-			fate_of_byzantium_catalyst_force_retirement_interaction_effect = yes
 		}
 	}
 }

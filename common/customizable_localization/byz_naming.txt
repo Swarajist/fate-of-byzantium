@@ -49,6 +49,11 @@
 		}
 		localization_key = e_unholy_roman_empire
 	}
+	
+	text = {
+		localization_key = e_byzantium
+		fallback = yes
+	}
 }
 
 GameRuleByzNameAdj = {
@@ -101,5 +106,10 @@ GameRuleByzNameAdj = {
 			has_game_rule = unholy_roman_empire_name_of_byzantium
 		}
 		localization_key = e_unholy_roman_empire_adj
+	}
+	
+	text = {
+		localization_key = e_byzantium_adj
+		fallback = yes
 	}
 }

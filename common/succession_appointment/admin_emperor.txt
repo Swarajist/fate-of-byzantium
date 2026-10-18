@@ -5,6 +5,7 @@
 	
 	candidate_score = {
 		value = {
+			add = appointment_score_base
 			# AGE
 			if = {
 				limit = { age <= 5 }
@@ -43,7 +44,7 @@
 					add = martial
 					add = intrigue
 					add = stewardship
-					multiply = 1
+					multiply = 2
 				}
 				desc = sum_of_skills_desc
 			}
@@ -71,28 +72,28 @@
 			if = {
 				limit = { has_trait = clubfooted }
 				subtract = {
-					value = 30
+					value = 15
 					desc = trait_clubfooted
 				}
 			}
 			if = {
 				limit = { has_trait = dwarf }
 				subtract = {
-					value = 30
+					value = 15
 					desc = trait_dwarf
 				}
 			}
 			if = {
 				limit = { has_trait = hunchbacked }
 				subtract = {
-					value = 30
+					value = 15
 					desc = trait_hunchbacked
 				}
 			}
 			if = {
 				limit = { has_trait = lisping }
 				subtract = {
-					value = 30
+					value = 20
 					desc = trait_lisping
 				}
 			}
@@ -105,7 +106,7 @@
 						has_trait = albino
 						has_trait = wheezing
 						has_trait = bleeder
-						has_trait = infirm
+						has_trait_with_flag = age_related_ailment
 					}
 				}
 				subtract = {
@@ -175,10 +176,7 @@
 			if = {
 				limit = {
 					exists = top_liege.primary_title.state_faith
-					num_sinful_traits = {
-						value = 1
-						target = top_liege.primary_title.state_faith
-					}
+					num_sinful_traits = 1
 				}
 				subtract = {
 					value = 50
@@ -188,10 +186,7 @@
 			else_if = {
 				limit = {
 					exists = top_liege.primary_title.state_faith
-					num_sinful_traits = {
-						value = 2
-						target = top_liege.primary_title.state_faith
-					}
+					num_sinful_traits = 2
 				}
 				subtract = {
 					value = 100
@@ -201,10 +196,7 @@
 			else_if = {
 				limit = {
 					exists = top_liege.primary_title.state_faith
-					num_sinful_traits = {
-						value >= 3
-						target = top_liege.primary_title.state_faith
-					}
+					num_sinful_traits >= 3
 				}
 				# the devil shouldn't be able to win
 				subtract = {
@@ -216,10 +208,7 @@
 			if = {
 				limit = {
 					exists = top_liege.primary_title.state_faith
-					num_virtuous_traits = {
-						value = 1
-						target = top_liege.primary_title.state_faith
-					}
+					num_virtuous_traits = 1
 				}
 				add = {
 					value = 25
@@ -229,10 +218,7 @@
 			else_if = {
 				limit = {
 					exists = top_liege.primary_title.state_faith
-					num_virtuous_traits = {
-						value = 2
-						target = top_liege.primary_title.state_faith
-					}
+					num_virtuous_traits = 2
 				}
 				add = {
 					value = 50
@@ -242,10 +228,7 @@
 			else_if = {
 				limit = {
 					exists = top_liege.primary_title.state_faith
-					num_virtuous_traits = {
-						value >= 3
-						target = top_liege.primary_title.state_faith
-					}
+					num_virtuous_traits >= 3
 				}
 				add = {
 					value = 100
@@ -256,8 +239,7 @@
 			if = {
 				limit = {
 					has_trait = deviant
-					exists = top_liege.primary_title.state_faith
-					trait_is_criminal_in_faith_trigger = { TRAIT = deviant FAITH = top_liege.primary_title.state_faith GENDER_CHARACTER = root }
+					trait_is_criminal_in_rite_trigger = { TRAIT = trait:deviant RITE = rite GENDER_CHARACTER = root }
 				}
 				add = {
 					value = -50
@@ -267,8 +249,7 @@
 			if = {
 				limit = {
 					has_trait = incestuous
-					exists = top_liege.primary_title.state_faith
-					trait_is_criminal_in_faith_trigger = { TRAIT = incestuous FAITH = top_liege.primary_title.state_faith GENDER_CHARACTER = root }
+					trait_is_criminal_in_rite_trigger = { TRAIT = trait:incestuous RITE = rite GENDER_CHARACTER = root }
 				}
 				add = {
 					value = -50
@@ -278,8 +259,7 @@
 			if = {
 				limit = {
 					has_trait = sodomite
-					exists = top_liege.primary_title.state_faith
-					trait_is_criminal_in_faith_trigger = { TRAIT = sodomite FAITH = top_liege.primary_title.state_faith GENDER_CHARACTER = root }
+					trait_is_criminal_in_rite_trigger = { TRAIT = trait:sodomite RITE = rite GENDER_CHARACTER = root }
 				}
 				add = {
 					value = -50
@@ -289,8 +269,7 @@
 			if = {
 				limit = {
 					has_trait = cannibal
-					exists = top_liege.primary_title.state_faith
-					trait_is_criminal_in_faith_trigger = { TRAIT = cannibal FAITH = top_liege.primary_title.state_faith GENDER_CHARACTER = root }
+					trait_is_criminal_in_rite_trigger = { TRAIT = trait:cannibal RITE = rite GENDER_CHARACTER = root }
 				}
 				add = {
 					value = -50
@@ -300,8 +279,7 @@
 			if = {
 				limit = {
 					has_trait = kinslayer_1
-					exists = top_liege.primary_title.state_faith
-					trait_is_criminal_in_faith_trigger = { TRAIT = kinslayer_1 FAITH = top_liege.primary_title.state_faith GENDER_CHARACTER = root }
+					trait_is_criminal_in_rite_trigger = { TRAIT = trait:kinslayer_1 RITE = rite GENDER_CHARACTER = root }
 				}
 				add = {
 					value = -30
@@ -311,8 +289,7 @@
 			if = {
 				limit = {
 					has_trait = kinslayer_2
-					exists = top_liege.primary_title.state_faith
-					trait_is_criminal_in_faith_trigger = { TRAIT = kinslayer_2 FAITH = top_liege.primary_title.state_faith GENDER_CHARACTER = root }
+					trait_is_criminal_in_rite_trigger = { TRAIT = trait:kinslayer_2 RITE = rite GENDER_CHARACTER = root }
 				}
 				add = {
 					value = -30
@@ -322,8 +299,7 @@
 			if = {
 				limit = {
 					has_trait = kinslayer_3
-					exists = top_liege.primary_title.state_faith
-					trait_is_criminal_in_faith_trigger = { TRAIT = kinslayer_3 FAITH = top_liege.primary_title.state_faith GENDER_CHARACTER = root }
+					trait_is_criminal_in_rite_trigger = { TRAIT = trait:kinslayer_3 RITE = rite GENDER_CHARACTER = root }
 				}
 				add = {
 					value = -30
@@ -333,8 +309,7 @@
 			if = {
 				limit = {
 					has_trait = witch
-					exists = top_liege.primary_title.state_faith
-					trait_is_criminal_in_faith_trigger = { TRAIT = witch FAITH = top_liege.primary_title.state_faith GENDER_CHARACTER = root }
+					trait_is_criminal_in_rite_trigger = { TRAIT = trait:witch RITE = rite GENDER_CHARACTER = root }
 				}
 				add = {
 					value = -50
@@ -344,8 +319,7 @@
 			if = {
 				limit = {
 					has_trait = adulterer
-					exists = top_liege.primary_title.state_faith
-					trait_is_criminal_in_faith_trigger = { TRAIT = adulterer FAITH = top_liege.primary_title.state_faith GENDER_CHARACTER = root }
+					trait_is_criminal_in_rite_trigger = { TRAIT = trait:adulterer RITE = rite GENDER_CHARACTER = root }
 				}
 				add = {
 					value = -30
@@ -355,8 +329,7 @@
 			if = {
 				limit = {
 					has_trait = fornicator
-					exists = top_liege.primary_title.state_faith
-					trait_is_criminal_in_faith_trigger = { TRAIT = fornicator FAITH = top_liege.primary_title.state_faith GENDER_CHARACTER = root }
+					trait_is_criminal_in_rite_trigger = { TRAIT = trait:fornicator RITE = rite GENDER_CHARACTER = root }
 				}
 				add = {
 					value = -30
@@ -418,13 +391,13 @@
 				}
 			}
 			
-			# FAITH HOSTILITY
+			# RITE HOSTILITY
 			if = {
 				limit = {
-					top_liege.primary_title.state_faith ?= {
-						this != root.faith
-						faith_hostility_level = {
-							target = root.faith
+					top_liege.primary_title.state_rite ?= {
+						this != root.rite
+						rite_hostility_level = {
+							target = root.rite
 							value = faith_fully_accepted_level
 						}
 					}
@@ -436,9 +409,9 @@
 			}
 			else_if = {
 				limit = {
-					top_liege.primary_title.state_faith ?= {
-						faith_hostility_level = {
-							target = root.faith
+					top_liege.primary_title.state_rite ?= {
+						rite_hostility_level = {
+							target = root.rite
 							value = faith_astray_level
 						}
 					}
@@ -450,9 +423,9 @@
 			}
 			else_if = {
 				limit = {
-					top_liege.primary_title.state_faith ?= {
-						faith_hostility_level = {
-							target = root.faith
+					top_liege.primary_title.state_rite ?= {
+						rite_hostility_level = {
+							target = root.rite
 							value = faith_hostile_level
 						}
 					}
@@ -464,9 +437,9 @@
 			}
 			else_if = {
 				limit = {
-					top_liege.primary_title.state_faith ?= {
-						faith_hostility_level = {
-							target = root.faith
+					top_liege.primary_title.state_rite ?= {
+						rite_hostility_level = {
+							target = root.rite
 							value >= faith_evil_level
 						}
 					}
@@ -477,33 +450,6 @@
 				}
 			}
 			
-			# CLAIMS
-			if = {
-				limit = { has_strong_claim_on = scope:title }
-				add = {
-					value = 50
-					desc = title_claim_desc
-				}
-			}
-			else_if = {
-				limit = { has_weak_claim_on = scope:title }
-				add = {
-					value = 30
-					desc = title_weak_claim_desc
-				}
-			}
-			
-			# POPULAR OPINION
-			if = {
-				limit = { is_landed = yes }
-				add = {
-					value = {
-						value = capital_county.county_holder_opinion
-						multiply = 0.5
-					}
-					desc = county_holder_opinion_desc
-				}
-			}
 			if = { # Score for house members of the emperor is affected by the capital's popular opinion
 				limit = {
 					exists = top_liege.house
@@ -543,32 +489,6 @@
 				add = {
 					value = 20
 					desc = kingdom_tier_desc
-				}
-			}
-			
-			# LOWBORN? EW no
-			if = {
-				limit = {
-					is_lowborn = yes
-				}
-				subtract = {
-					value = 100
-					desc = lowborn_desc_succession
-				}
-			}
-			
-			# INFLUENCE LEVEL
-			if = {
-				limit = {
-					influence_level != 1
-				}
-				add = {
-					value = 20
-					multiply = {
-						value = influence_level
-						subtract = 1 # Base value should start at 2
-					}
-					desc = "[influence_level|E]"
 				}
 			}
 			
@@ -803,7 +723,7 @@
 			}
 			if = {
 				limit = {
-					has_relation_guardian = scope:title.holder
+					has_relation_ward = scope:title.holder
 				}
 				add = {
 					value = scope:title.holder.legitimacy_level
@@ -820,38 +740,6 @@
 					value = house.house_power_score
 					multiply = 0.5
 					desc = "[powerful_family_rating|E]"
-				}
-			}
-			
-			# CO-EMPEROR OF EMPEROR
-			if = {
-				limit = {
-					is_diarch_of_target = scope:title.holder
-					scope:title.holder = { character_has_co_emperorship_trigger = yes }
-				}
-				# Once for their raw status.
-				add = {
-					value = 50
-					desc = imperial_co_emperor_desc
-				}
-				# And once again for their actual power.
-				add = {
-					value = scope:title.holder.diarchy_swing
-					desc = imperial_diarch_desc
-				}
-			}
-			# OTHER DIARCHS OF EMPEROR
-			else_if = {
-				limit = {
-					is_diarch_of_target = scope:title.holder
-					# Civil servants excluded.
-					scope:title.holder = {
-						NOT = { has_diarchy_active_parameter = diarchy_is_primeministership }
-					}
-				}
-				add = {
-					value = scope:title.holder.diarchy_swing
-					desc = imperial_diarch_desc
 				}
 			}
 			
@@ -901,26 +789,6 @@
 				}
 			}
 			
-			# SCHEMES
-			if = {
-				limit = {
-					has_character_modifier = scheme_slandered_modifier
-				}
-				add = {
-					value = slander_acclamation_score_value
-					desc = scheme_slandered_modifier
-				}
-			}
-			if = {
-				limit = {
-					has_character_modifier = scheme_promoted_modifier
-				}
-				add = {
-					value = promote_acclamation_score_value # Keep this balanced if more values are added!
-					desc = scheme_promoted_modifier
-				}
-			}
-			
 			# Renounced imperial aspriations (from decision)
 			if = {
 				limit = {
@@ -935,129 +803,17 @@
 				}
 			}
 			
-			# ACH PURGE PRETENDERS OATH
 			if = {
 				limit = {
-					house ?= {
-						has_house_modifier = oath_of_purge_pretenders_house
-					}
+					has_character_flag = child_of_previous_emperor_flag
 				}
 				add = {
-					value = 50
-					desc = oath_of_purge_pretenders_house
+					value = 25
+					desc = child_prev_emperor_bonus
 				}
 			}
 			
-			# ADJUST BASED ON GENDER LAW - MUST GO AT THE END
-			save_temporary_value_as = pre_gender_law_calc
-			if = { # If the temp value is negative, flip it for the coming calculations
-				limit = { scope:pre_gender_law_calc < 0 }
-				if = {
-					limit = {
-						scope:title.holder = {
-							has_realm_law = male_preference_law
-						}
-						is_female = yes
-					}
-					subtract = {
-						value = scope:pre_gender_law_calc
-						multiply = -1
-						multiply = 0.5
-						desc = male_preference_law
-					}
-				}
-				else_if = {
-					limit = {
-						scope:title.holder = {
-							has_realm_law = male_only_law
-						}
-						is_female = yes
-					}
-					multiply = {
-						value = 0
-						desc = male_only_law
-					}
-				}
-				else_if = {
-					limit = {
-						scope:title.holder = {
-							has_realm_law = female_preference_law
-						}
-						is_female = no
-					}
-					subtract = {
-						value = scope:pre_gender_law_calc
-						multiply = -1
-						multiply = 0.5
-						desc = female_only_law
-					}
-				}
-				else_if = {
-					limit = {
-						scope:title.holder = {
-							has_realm_law = female_only_law
-						}
-						is_female = no
-					}
-					multiply = {
-						value = 0
-						desc = female_only_law
-					}
-				}
-			}
-			else = {
-				if = {
-					limit = {
-						scope:title.holder = {
-							has_realm_law = male_preference_law
-						}
-						is_female = yes
-					}
-					subtract = {
-						value = scope:pre_gender_law_calc
-						multiply = 0.5
-						desc = male_preference_law
-					}
-				}
-				else_if = {
-					limit = {
-						scope:title.holder = {
-							has_realm_law = male_only_law
-						}
-						is_female = yes
-					}
-					multiply = {
-						value = 0
-						desc = male_only_law
-					}
-				}
-				else_if = {
-					limit = {
-						scope:title.holder = {
-							has_realm_law = female_preference_law
-						}
-						is_female = no
-					}
-					subtract = {
-						value = scope:pre_gender_law_calc
-						multiply = 0.5
-						desc = female_only_law
-					}
-				}
-				else_if = {
-					limit = {
-						scope:title.holder = {
-							has_realm_law = female_only_law
-						}
-						is_female = no
-					}
-					multiply = {
-						value = 0
-						desc = female_only_law
-					}
-				}
-			}
-			
+			add = appointment_score_final_factors
 			# ROUND THE NUMBER
 			divide = 1
 			ceiling = yes

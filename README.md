@@ -110,7 +110,6 @@ Below list all changes to Byzantium and the surrounding region that are independ
 * Kingdom of Rum now is de jure liege of all duchies previously under Anatolia
 
 #### Culture
-* Oghuz culture now has the Horse Lords tradition
 * Turkmen culture now starts with the mangonel innovation
 * Han culture will have the Cultivated Sophistication tradition if Admin
 
@@ -123,14 +122,6 @@ Below list all changes to Byzantium and the surrounding region that are independ
 
 #### Government
 * If the DLC 'All Under Heaven' is unavailable then China, Korea and Japan will use Administrative Government (instead of Feudal)
-* Admin levy modifier has been decreased to -75%
-* Admin MMA maintenance modifiers have been removed
-* Admin Vassals will now move 50% of their vassal's taxes to the treasury
-* Admin Top Liege will now move 90% of their vassal's taxes to the treasury
-* Salary and Military budget payments have been increased
-* Vassal Development payment has been greatly reduced
-* Vassal tax and levy obligations have been reduced
-* Fix issue where salaries were paid to landless admin vassals
 
 #### Demand Administrative Governance Interaction
 * Cultures who do not benefit from Admin governments are much less likely to accept
@@ -159,8 +150,8 @@ Below list all changes to Byzantium and the surrounding region that are independ
 
 #### Succession
 * Empire level successions in admin governments will give an unpressed claims to the runner-ups (configurable via game rules)
-* Children of the Emperor will now inherit an unpressed claim (configurable via game rules)
-* Children of the Byzantine Emperor now require the 'Born in the Purple' trait in order to inherit a claim (configurable via game rules) 
+* Any pressed claims gained on an Empire tiered Admin title will be converted to unpressed claims
+* Only children matching the realm's gender laws will inherit a claim
 
 #### Emperor Succession Appointment
 * The skill contribution for Emperor succession appointment has been reduced (now matches the same contribution level as Governor succession appointment)
@@ -194,14 +185,6 @@ The number of unpressed claims to give to runner-ups on an Admin Emperors death 
 * One
 * Two (default)
 * Three
-
-### Emperor Succession Inheritance Claims
-How child claims are handled when an administrative Emperor dies.
-
-* No Change
-* No Claims
-* Unpressed + Born in the Purple (default)
-* Pressed + Born in the Purple
 
 ### Invasion of Rum
 When should the Seljuk invader attack Byzantium

@@ -21,14 +21,14 @@
 		is_playable_character = yes
 		is_landed = yes # Laamps don't need to know about this
 		OR = {
-			religion = religion:islam_religion
+			has_religion = religion:islam_religion
 			culture = { has_cultural_pillar = heritage_turkic }
 		}
 		NOT = { culture = culture:greek }
-		NOT = { faith.religion = religion:christianity_religion }
+		NOT = { has_religion = religion:christianity_religion }
 		OR = {
 			top_liege = this
-			top_liege = { faith.religion = faith:ashari.religion }
+			top_liege = { rite = { rite_has_doctrine = muhammad_succession_sunni_doctrine } }
 		}
 		capital_province = {
 			OR = {

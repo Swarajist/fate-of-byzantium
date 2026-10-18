@@ -40,12 +40,14 @@ spawn_seljuk_invasion_byzantium_character_effect = {
 		title:e_persia.holder = {
 			culture = { save_scope_as = seljuk_birth_culture }
 			faith = { save_scope_as = seljuk_birth_faith }
+			rite = { save_scope_as = seljuk_birth_rite }
 			house = { save_scope_as = seljuk_birth_house }
 		}
 	}
 	else = {
 		culture:turkish = { save_scope_as = seljuk_birth_culture }
-		faith:maturidi = { save_scope_as = seljuk_birth_faith }
+		faith:sunni = { save_scope_as = seljuk_birth_faith }
+		rite:hanafi = { save_scope_as = seljuk_birth_rite }
 		house:house_seljuk = { save_scope_as = seljuk_birth_house }
 	}
 	
@@ -64,9 +66,10 @@ spawn_seljuk_invasion_byzantium_character_effect = {
 		gender_female_chance = fp3_chance_female_leader
 		culture = scope:seljuk_birth_culture
 		faith = scope:seljuk_birth_faith
+		rite = scope:seljuk_birth_rite
 		trait = wrathful
 		trait = ambitious
-		trait = arrogant
+		trait = just
 		trait = education_martial_3
 		trait = rough_terrain_expert
 		martial = 15
@@ -101,22 +104,182 @@ spawn_seljuk_invasion_byzantium_character_effect = {
 }
 
 setup_seljuk_knights_effect = {
-	add_seljuk_knight_effect = yes
-	add_seljuk_knight_effect = yes
-	add_seljuk_knight_effect = yes
-	add_seljuk_knight_effect = yes
-	add_seljuk_knight_effect = yes
-	add_seljuk_knight_effect = yes
+	generate_seljuk_knights_effect = yes
+	scope:seljuk_byzantium_invader = {
+		add_courtier = scope:seljuk_knight_1
+		add_courtier = scope:seljuk_knight_2
+		add_courtier = scope:seljuk_knight_3
+		add_courtier = scope:seljuk_knight_4
+		add_courtier = scope:seljuk_knight_5
+	}
 }
 
-add_seljuk_knight_effect = {
+generate_seljuk_knights_effect = {
+	# create some scary seljuk knights
 	create_character = {
-		employer = scope:seljuk_byzantium_invader
-		faith = scope:seljuk_byzantium_invader.faith
-		culture = scope:seljuk_byzantium_invader.culture
 		template = pool_repopulate_prowess
-		prowess = { 17 22 }
-		save_scope_as = knight
+		dynasty = generate
+		culture = scope:seljuk_byzantium_invader.culture
+		faith = scope:seljuk_byzantium_invader.faith
+		rite = scope:seljuk_byzantium_invader.rite
+		location = scope:seljuk_byzantium_invader.location
+		save_scope_as = seljuk_knight_1
+		diplomacy = {
+			min_template_average_skill
+			max_template_average_skill
+		}
+		martial = {
+			min_template_very_high_skill
+			max_template_very_high_skill
+		}
+		stewardship = {
+			min_template_average_skill
+			max_template_average_skill
+		}
+		intrigue = {
+			min_template_average_skill
+			max_template_average_skill
+		}
+		learning = {
+			min_template_average_skill
+			max_template_average_skill
+		}
+		prowess = {
+			min_template_very_high_skill
+			max_template_very_high_skill
+		}
+	}
+	create_character = {
+		template = pool_repopulate_prowess
+		dynasty = generate
+		culture = scope:seljuk_byzantium_invader.culture
+		faith = scope:seljuk_byzantium_invader.faith
+		rite = scope:seljuk_byzantium_invader.rite
+		location = scope:seljuk_byzantium_invader.location
+		save_scope_as = seljuk_knight_2
+		diplomacy = {
+			min_template_average_skill
+			max_template_average_skill
+		}
+		martial = {
+			min_template_very_high_skill
+			max_template_very_high_skill
+		}
+		stewardship = {
+			min_template_average_skill
+			max_template_average_skill
+		}
+		intrigue = {
+			min_template_average_skill
+			max_template_average_skill
+		}
+		learning = {
+			min_template_average_skill
+			max_template_average_skill
+		}
+		prowess = {
+			min_template_very_high_skill
+			max_template_very_high_skill
+		}
+	}
+	create_character = {
+		template = pool_repopulate_prowess
+		dynasty = generate
+		culture = scope:seljuk_byzantium_invader.culture
+		faith = scope:seljuk_byzantium_invader.faith
+		rite = scope:seljuk_byzantium_invader.rite
+		location = scope:seljuk_byzantium_invader.location
+		save_scope_as = seljuk_knight_3
+		diplomacy = {
+			min_template_average_skill
+			max_template_average_skill
+		}
+		martial = {
+			min_template_very_high_skill
+			max_template_very_high_skill
+		}
+		stewardship = {
+			min_template_average_skill
+			max_template_average_skill
+		}
+		intrigue = {
+			min_template_average_skill
+			max_template_average_skill
+		}
+		learning = {
+			min_template_average_skill
+			max_template_average_skill
+		}
+		prowess = {
+			min_template_very_high_skill
+			max_template_very_high_skill
+		}
+	}
+	create_character = {
+		template = pool_repopulate_prowess
+		dynasty = generate
+		culture = scope:seljuk_byzantium_invader.culture
+		faith = scope:seljuk_byzantium_invader.faith
+		rite = scope:seljuk_byzantium_invader.rite
+		location = scope:seljuk_byzantium_invader.location
+		save_scope_as = seljuk_knight_4
+		diplomacy = {
+			min_template_average_skill
+			max_template_average_skill
+		}
+		martial = {
+			min_template_very_high_skill
+			max_template_very_high_skill
+		}
+		stewardship = {
+			min_template_average_skill
+			max_template_average_skill
+		}
+		intrigue = {
+			min_template_average_skill
+			max_template_average_skill
+		}
+		learning = {
+			min_template_average_skill
+			max_template_average_skill
+		}
+		prowess = {
+			min_template_very_high_skill
+			max_template_very_high_skill
+		}
+	}
+	create_character = {
+		template = pool_repopulate_prowess
+		dynasty = generate
+		culture = scope:seljuk_byzantium_invader.culture
+		faith = scope:seljuk_byzantium_invader.faith
+		rite = scope:seljuk_byzantium_invader.rite
+		location = scope:seljuk_byzantium_invader.location
+		save_scope_as = seljuk_knight_5
+		diplomacy = {
+			min_template_average_skill
+			max_template_average_skill
+		}
+		martial = {
+			min_template_very_high_skill
+			max_template_very_high_skill
+		}
+		stewardship = {
+			min_template_average_skill
+			max_template_average_skill
+		}
+		intrigue = {
+			min_template_average_skill
+			max_template_average_skill
+		}
+		learning = {
+			min_template_average_skill
+			max_template_average_skill
+		}
+		prowess = {
+			min_template_very_high_skill
+			max_template_very_high_skill
+		}
 	}
 }
 

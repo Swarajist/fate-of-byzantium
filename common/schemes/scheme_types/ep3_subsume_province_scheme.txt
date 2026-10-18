@@ -32,7 +32,7 @@
 			holder ?= {
 				this != scope:owner
 				is_alive = yes
-				government_allows = administrative
+				government_has_mechanic = administrative
 				top_liege != this
 				top_liege = scope:owner.top_liege
 				is_governor = yes
@@ -120,7 +120,7 @@
 	
 	odds_prediction = {
 		add = hostile_scheme_base_odds_prediction_target_is_title_value
-		add = odds_skill_contribution_diplomacy_title_value
+		add = odds_skill_contribution_diplomacy_value
 		add = agent_groups_owner_perspective_value
 		add = agent_groups_target_character_perspective_value
 		add = odds_subsume_province_scheme_misc_value
@@ -400,7 +400,7 @@
 				else_if = { # No more admin
 					limit = {
 						scope:target = {
-							NOT = { government_allows = administrative }
+							NOT = { government_has_mechanic = administrative }
 						}
 					}
 					custom_tooltip = scheme_target_not_admin
@@ -408,7 +408,7 @@
 				else_if = { # No more admin
 					limit = {
 						scope:owner = {
-							NOT = { government_allows = administrative }
+							NOT = { government_has_mechanic = administrative }
 						}
 					}
 					custom_tooltip = scheme_owner_not_admin

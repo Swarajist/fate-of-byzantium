@@ -32,20 +32,6 @@ admin_gov_succession_claims = {
 	admin_gov_succession_claims_three = {}
 }
 
-admin_gov_child_claims = {
-	categories = { fate_of_byzantium }
-	
-	default = admin_gov_child_claims_purple_unpressed
-	
-	admin_gov_child_claims_no_change = {}
-	
-	admin_gov_child_claims_no_claims = {}
-	
-	admin_gov_child_claims_purple_unpressed = {}
-	
-	admin_gov_child_claims_purple_pressed = {}
-}
-
 seljuk_invasion_byzantium = {
 	categories = { fate_of_byzantium }
 	

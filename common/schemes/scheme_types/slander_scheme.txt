@@ -27,12 +27,12 @@
 	allow = {
 		is_adult = yes
 		is_imprisoned = no
-		government_allows = administrative
+		government_has_mechanic = administrative
 	}
 	
 	valid = {
 		scope:target = {
-			government_allows = administrative
+			government_has_mechanic = administrative
 			is_alive = yes
 			in_diplomatic_range = prev
 			top_liege.primary_title = prev.top_liege.primary_title # This hides the tooltip
@@ -195,7 +195,7 @@
 				else_if = { # No more admin
 					limit = {
 						scope:target = {
-							NOT = { government_allows = administrative }
+							NOT = { government_has_mechanic = administrative }
 						}
 					}
 					custom_tooltip = scheme_target_not_admin
@@ -203,7 +203,7 @@
 				else_if = { # No more admin
 					limit = {
 						scope:owner = {
-							NOT = { government_allows = administrative }
+							NOT = { government_has_mechanic = administrative }
 						}
 					}
 					custom_tooltip = scheme_owner_not_admin

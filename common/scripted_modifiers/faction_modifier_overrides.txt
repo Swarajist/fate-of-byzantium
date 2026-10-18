@@ -224,8 +224,8 @@ admin_claimant_faction_modifiers = {
 			}
 			if = {
 				limit = {
-					$FACTION_CLAIMANT$ = { has_trait = scholar }
-					NOT = { $FACTION_TARGET$ = { has_trait = scholar } }
+					$FACTION_CLAIMANT$ = { has_trait = lifestyle_scholar }
+					NOT = { $FACTION_TARGET$ = { has_trait = lifestyle_scholar } }
 				}
 				add = 10
 			}
@@ -342,8 +342,8 @@ admin_claimant_faction_modifiers = {
 		ep3_admin_faction_trigger = { FACTION_TARGET = $FACTION_TARGET$ } # Required for dlc context
 		$FACTION_CLAIMANT$ = {
 			has_trait = deviant
-			exists = top_liege.primary_title.state_faith
-			trait_is_criminal_in_faith_trigger = { TRAIT = deviant FAITH = $FACTION_TARGET$.primary_title.state_faith GENDER_CHARACTER = $FACTION_CLAIMANT$ }
+			exists = top_liege.primary_title.state_rite
+			trait_is_criminal_in_rite_trigger = { TRAIT = trait:deviant RITE = $FACTION_TARGET$.rite GENDER_CHARACTER = $FACTION_CLAIMANT$ }
 		}
 		add = -20
 		desc = FACTION_REASON_ADMIN_CLAIMANT_DEVIANT_AND_CRIMINAL
@@ -352,8 +352,8 @@ admin_claimant_faction_modifiers = {
 		ep3_admin_faction_trigger = { FACTION_TARGET = $FACTION_TARGET$ } # Required for dlc context
 		$FACTION_CLAIMANT$ = {
 			has_trait = incestuous
-			exists = top_liege.primary_title.state_faith
-			trait_is_criminal_in_faith_trigger = { TRAIT = deviant FAITH = $FACTION_TARGET$.primary_title.state_faith GENDER_CHARACTER = $FACTION_CLAIMANT$ }
+			exists = top_liege.primary_title.state_rite
+			trait_is_criminal_in_rite_trigger = { TRAIT = trait:incestuous RITE = $FACTION_TARGET$.rite GENDER_CHARACTER = $FACTION_CLAIMANT$ }
 		}
 		add = -20
 		desc = FACTION_REASON_ADMIN_CLAIMANT_INCESTUOUS_AND_CRIMINAL
@@ -362,8 +362,8 @@ admin_claimant_faction_modifiers = {
 		ep3_admin_faction_trigger = { FACTION_TARGET = $FACTION_TARGET$ } # Required for dlc context
 		$FACTION_CLAIMANT$ = {
 			has_trait = sodomite
-			exists = top_liege.primary_title.state_faith
-			trait_is_criminal_in_faith_trigger = { TRAIT = deviant FAITH = $FACTION_TARGET$.primary_title.state_faith GENDER_CHARACTER = $FACTION_CLAIMANT$ }
+			exists = top_liege.primary_title.state_rite
+			trait_is_criminal_in_rite_trigger = { TRAIT = trait:sodomite RITE = $FACTION_TARGET$.rite GENDER_CHARACTER = $FACTION_CLAIMANT$ }
 		}
 		add = -20
 		desc = FACTION_REASON_ADMIN_CLAIMANT_SODOMITE_AND_CRIMINAL
@@ -372,8 +372,8 @@ admin_claimant_faction_modifiers = {
 		ep3_admin_faction_trigger = { FACTION_TARGET = $FACTION_TARGET$ } # Required for dlc context
 		$FACTION_CLAIMANT$ = {
 			has_trait = cannibal
-			exists = top_liege.primary_title.state_faith
-			trait_is_criminal_in_faith_trigger = { TRAIT = deviant FAITH = $FACTION_TARGET$.primary_title.state_faith GENDER_CHARACTER = $FACTION_CLAIMANT$ }
+			exists = top_liege.primary_title.state_rite
+			trait_is_criminal_in_rite_trigger = { TRAIT = trait:cannibal RITE = $FACTION_TARGET$.rite GENDER_CHARACTER = $FACTION_CLAIMANT$ }
 		}
 		add = -20
 		desc = FACTION_REASON_ADMIN_CLAIMANT_CANNIBAL_AND_CRIMINAL
@@ -382,8 +382,8 @@ admin_claimant_faction_modifiers = {
 		ep3_admin_faction_trigger = { FACTION_TARGET = $FACTION_TARGET$ } # Required for dlc context
 		$FACTION_CLAIMANT$ = {
 			has_trait = kinslayer_1
-			exists = top_liege.primary_title.state_faith
-			trait_is_criminal_in_faith_trigger = { TRAIT = deviant FAITH = $FACTION_TARGET$.primary_title.state_faith GENDER_CHARACTER = $FACTION_CLAIMANT$ }
+			exists = top_liege.primary_title.state_rite
+			trait_is_criminal_in_rite_trigger = { TRAIT = trait:kinslayer_1 RITE = $FACTION_TARGET$.rite GENDER_CHARACTER = $FACTION_CLAIMANT$ }
 		}
 		add = -10
 		desc = FACTION_REASON_ADMIN_CLAIMANT_KINSLAYER_1_AND_CRIMINAL
@@ -392,8 +392,8 @@ admin_claimant_faction_modifiers = {
 		ep3_admin_faction_trigger = { FACTION_TARGET = $FACTION_TARGET$ } # Required for dlc context
 		$FACTION_CLAIMANT$ = {
 			has_trait = kinslayer_2
-			exists = top_liege.primary_title.state_faith
-			trait_is_criminal_in_faith_trigger = { TRAIT = deviant FAITH = $FACTION_TARGET$.primary_title.state_faith GENDER_CHARACTER = $FACTION_CLAIMANT$ }
+			exists = top_liege.primary_title.state_rite
+			trait_is_criminal_in_rite_trigger = { TRAIT = trait:kinslayer_2 RITE = $FACTION_TARGET$.rite GENDER_CHARACTER = $FACTION_CLAIMANT$ }
 		}
 		add = -20
 		desc = FACTION_REASON_ADMIN_CLAIMANT_KINSLAYER_2_AND_CRIMINAL
@@ -402,8 +402,8 @@ admin_claimant_faction_modifiers = {
 		ep3_admin_faction_trigger = { FACTION_TARGET = $FACTION_TARGET$ } # Required for dlc context
 		$FACTION_CLAIMANT$ = {
 			has_trait = kinslayer_3
-			exists = top_liege.primary_title.state_faith
-			trait_is_criminal_in_faith_trigger = { TRAIT = deviant FAITH = $FACTION_TARGET$.primary_title.state_faith GENDER_CHARACTER = $FACTION_CLAIMANT$ }
+			exists = top_liege.primary_title.state_rite
+			trait_is_criminal_in_rite_trigger = { TRAIT = trait:kinslayer_3 RITE = $FACTION_TARGET$.rite GENDER_CHARACTER = $FACTION_CLAIMANT$ }
 		}
 		add = -30
 		desc = FACTION_REASON_ADMIN_CLAIMANT_KINSLAYER_3_AND_CRIMINAL
@@ -412,8 +412,8 @@ admin_claimant_faction_modifiers = {
 		ep3_admin_faction_trigger = { FACTION_TARGET = $FACTION_TARGET$ } # Required for dlc context
 		$FACTION_CLAIMANT$ = {
 			has_trait = witch
-			exists = top_liege.primary_title.state_faith
-			trait_is_criminal_in_faith_trigger = { TRAIT = deviant FAITH = $FACTION_TARGET$.primary_title.state_faith GENDER_CHARACTER = $FACTION_CLAIMANT$ }
+			exists = top_liege.primary_title.state_rite
+			trait_is_criminal_in_rite_trigger = { TRAIT = trait:witch RITE = $FACTION_TARGET$.rite GENDER_CHARACTER = $FACTION_CLAIMANT$ }
 		}
 		add = -20
 		desc = FACTION_REASON_ADMIN_CLAIMANT_WITCH_AND_CRIMINAL
@@ -422,8 +422,8 @@ admin_claimant_faction_modifiers = {
 		ep3_admin_faction_trigger = { FACTION_TARGET = $FACTION_TARGET$ } # Required for dlc context
 		$FACTION_CLAIMANT$ = {
 			has_trait = adulterer
-			exists = top_liege.primary_title.state_faith
-			trait_is_criminal_in_faith_trigger = { TRAIT = deviant FAITH = $FACTION_TARGET$.primary_title.state_faith GENDER_CHARACTER = $FACTION_CLAIMANT$ }
+			exists = top_liege.primary_title.state_rite
+			trait_is_criminal_in_rite_trigger = { TRAIT = trait:adulterer RITE = $FACTION_TARGET$.rite GENDER_CHARACTER = $FACTION_CLAIMANT$ }
 		}
 		add = -20
 		desc = FACTION_REASON_ADMIN_CLAIMANT_ADULTERER_AND_CRIMINAL
@@ -432,8 +432,8 @@ admin_claimant_faction_modifiers = {
 		ep3_admin_faction_trigger = { FACTION_TARGET = $FACTION_TARGET$ } # Required for dlc context
 		$FACTION_CLAIMANT$ = {
 			has_trait = fornicator
-			exists = top_liege.primary_title.state_faith
-			trait_is_criminal_in_faith_trigger = { TRAIT = deviant FAITH = $FACTION_TARGET$.primary_title.state_faith GENDER_CHARACTER = $FACTION_CLAIMANT$ }
+			exists = top_liege.primary_title.state_rite
+			trait_is_criminal_in_rite_trigger = { TRAIT = trait:deviant RITE = $FACTION_TARGET$.rite GENDER_CHARACTER = $FACTION_CLAIMANT$ }
 		}
 		add = -20
 		desc = FACTION_REASON_ADMIN_CLAIMANT_FORNICATOR_AND_CRIMINAL

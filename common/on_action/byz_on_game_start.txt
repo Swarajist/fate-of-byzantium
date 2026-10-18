@@ -1,6 +1,5 @@
 ﻿on_game_start = {
 	on_actions = {
-		add_horse_lord_oghuz
 		disable_seljuk_byzantium_invasion
 		add_bonus_rum_troops
 		fix_rum_anatolia_kingdom
@@ -11,6 +10,7 @@
 		add_sultan_rum_trait
 		add_turkmen_innovation_mangonel
 		admin_asia
+		downgrade_pressed_byz_claims
 	}
 }
 
@@ -23,20 +23,6 @@ admin_asia = {
 			admin_china_effect = yes
 			admin_japan_effect = yes
 			admin_korea_effect = yes
-		}
-	}
-}
-
-add_horse_lord_oghuz = {
-	effect = {
-		if = {
-			limit = {
-				NOT = {
-					has_dlc_feature = khans_of_the_steppe
-				}
-			}
-			# assumed to be incorrectly removed by pdox
-			culture:turkish = { add_culture_tradition = tradition_horse_lords }
 		}
 	}
 }
@@ -256,6 +242,20 @@ add_turkmen_innovation_mangonel = {
 	effect = {
 		culture:turkmen = {
 			add_innovation = innovation_mangonel
+		}
+	}
+}
+
+downgrade_pressed_byz_claims = {
+	effect = {
+		title:e_byzantium = {
+			every_claimant = {
+				limit = {
+					has_strong_claim_on = prev
+				}
+				remove_claim = prev
+				add_unpressed_claim = prev
+			}
 		}
 	}
 }

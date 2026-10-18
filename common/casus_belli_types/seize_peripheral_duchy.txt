@@ -14,7 +14,7 @@
 	allowed_for_character = {
 		NOR = {
 			government_has_flag = government_is_landless_adventurer
-			government_allows = administrative
+			government_has_mechanic = administrative
 		}
 	}
 	
@@ -24,7 +24,7 @@
 	
 	allowed_against_character = {
 		scope:defender = {
-			government_allows = administrative
+			government_has_mechanic = administrative
 			highest_held_title_tier >= tier_kingdom
 		}
 		scope:attacker = {
