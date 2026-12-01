@@ -73,3 +73,8 @@ struggle_byzantium_region_count_low = {
 	multiply = 0.75
 	ceiling = yes
 }
+
+# FoB 1.2: imperial treasury debt thresholds for the bankruptcy catalysts.
+# treasury_debt_level steps follow NCharacter TREASURY_DEBT_MODIFIER_THRESHOLDS: 0 12 24 36 48 60 ... months of income.
+byz_struggle_treasury_debt_level = 2 # 2+ years of income in debt
+byz_struggle_treasury_major_debt_level = 5 # 5+ years of income in debt

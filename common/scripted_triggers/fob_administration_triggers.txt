@@ -1,0 +1,56 @@
+﻿# Fate of Byzantium: automatic Administration law. Root = an independent administrative ruler.
+# Precedence: Dynastic > Meritocratic > Unbiased (key: balanced).
+
+fob_administration_applies_trigger = {
+	is_independent_ruler = yes
+	government_has_mechanic = administrative
+}
+
+fob_administration_large_enough_trigger = {
+	fob_administration_governor_count >= fob_administration_min_governors
+}
+
+fob_administration_is_dynastic_trigger = {
+	fob_administration_large_enough_trigger = yes
+	exists = house
+	fob_administration_imperial_house_governor_count >= fob_administration_dominance_governor_count
+}
+
+fob_administration_is_meritocratic_trigger = {
+	fob_administration_large_enough_trigger = yes
+	fob_administration_is_dynastic_trigger = no
+	fob_administration_average_governor_efficiency >= fob_administration_skill_efficiency_threshold
+}
+
+fob_administration_is_balanced_trigger = {
+	fob_administration_is_dynastic_trigger = no
+	fob_administration_is_meritocratic_trigger = no
+}
+
+# Every Administration law fails this, so the Change button stays disabled with this reason.
+fob_administration_cannot_be_chosen_trigger = {
+	custom_tooltip = {
+		text = fob_administration_laws_automatic_tt
+		always = no
+	}
+}
+
+# --- Administration effects ---
+# This = a character who might gain a claim on scope:fob_admin_title when the ruler changes.
+fob_administration_claim_candidate_trigger = {
+	is_alive = yes
+	NOT = { this = scope:fob_old_ruler }
+	NOT = { this = scope:fob_successor }
+	NOT = { has_claim_on = scope:fob_admin_title }
+}
+
+# This = a governor of a Meritocratic ruler who might be given the Loyal trait.
+fob_administration_can_become_loyal_trigger = {
+	is_governor = yes
+	is_adult = yes
+	NOR = {
+		has_trait = loyal
+		has_trait = disloyal
+	}
+	has_personality_malicious_trigger = no
+}

@@ -1,0 +1,48 @@
+﻿# Fate of Byzantium: modifiers placed by the Administration laws.
+# Applied yearly by fob_administration_apply_effect, with a duration just over a year.
+
+# The ruler's own share of each Administration.
+fob_administration_dynastic_ruler_modifier = {
+	icon = economy_negative
+	vassal_tax_contribution_mult = -0.1
+	tyranny_loss_mult = 0.5
+}
+
+fob_administration_balanced_ruler_modifier = {
+	icon = social_positive
+	vassal_opinion = 5
+}
+
+fob_administration_meritocratic_ruler_modifier = {
+	icon = economy_positive
+	vassal_tax_contribution_mult = 0.1
+	monthly_influence_mult = -0.5
+}
+
+# Meritocratic: governors with positive efficiency gain influence faster.
+fob_administration_efficient_governor_modifier = {
+	icon = influence_positive
+	monthly_influence_mult = 0.25
+}
+
+# Dynastic: the ruler pays for every governor of the house. Scaled by the governor count.
+fob_administration_dynastic_upkeep_modifier = {
+	icon = influence_negative
+	monthly_influence = fob_administration_dynastic_influence_per_governor
+	scale = {
+		value = fob_administration_imperial_house_governor_count
+		desc = fob_administration_dynastic_upkeep_scale_desc
+		display_mode = scaled
+	}
+}
+
+# Unbiased: every landed vassal of the ruler's dynasty must be kept at arm's length. Scaled by their count.
+fob_administration_balanced_upkeep_modifier = {
+	icon = influence_negative
+	monthly_influence = fob_administration_balanced_influence_per_vassal
+	scale = {
+		value = fob_administration_dynasty_landed_vassal_count
+		desc = fob_administration_balanced_upkeep_scale_desc
+		display_mode = scaled
+	}
+}

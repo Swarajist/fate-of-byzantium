@@ -1,0 +1,5 @@
+*.txt -text
+*.yml -text
+*.mod -text
+*.dds binary
+*.png binary

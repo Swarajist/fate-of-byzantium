@@ -1,0 +1,146 @@
+﻿# Fate of Byzantium: automatic Administration law.
+# Root = an independent administrative ruler (the realm's top liege).
+# A governor is any direct vassal of root that is_governor.
+
+# Average governor efficiency (1.0 = average, 0.5..1.5) needed for a Meritocratic Administration.
+fob_administration_skill_efficiency_threshold = 1.15
+
+# Below this many governors the realm is too small to have a character; it stays Unbiased.
+fob_administration_min_governors = 3
+
+fob_administration_governor_count = {
+	value = 0
+	every_vassal = {
+		limit = { is_governor = yes }
+		add = 1
+	}
+}
+
+# Governors from the ruler's own house
+fob_administration_imperial_house_governor_count = {
+	value = 0
+	every_vassal = {
+		limit = {
+			is_governor = yes
+			exists = house
+			house ?= root.house
+		}
+		add = 1
+	}
+}
+
+fob_administration_average_governor_efficiency = {
+	value = 0
+	every_vassal = {
+		limit = { is_governor = yes }
+		add = governor_efficiency
+	}
+	divide = {
+		value = fob_administration_governor_count
+		min = 1
+	}
+}
+
+# Governors needed for a group to dominate: two thirds of all governors, rounded up
+# (3 -> 2, 4 -> 3, 5 -> 4, 6 -> 4). Multiply before dividing so 2/3 of 3 is exactly 2.
+fob_administration_dominance_governor_count = {
+	value = fob_administration_governor_count
+	multiply = 2
+	divide = 3
+	ceiling = yes
+}
+
+# --- Display helpers for the law window (root = the player ruler) ---
+# Average governor efficiency as shown on the efficiency tooltip: -50%..+50%
+fob_administration_average_governor_efficiency_presented = {
+	value = fob_administration_average_governor_efficiency
+	multiply = 100
+	subtract = 100
+}
+
+fob_administration_skill_efficiency_threshold_presented = {
+	value = fob_administration_skill_efficiency_threshold
+	multiply = 100
+	subtract = 100
+}
+
+# --- Administration effects ---
+# Monthly influence the Dynastic ruler pays per governor of their house.
+fob_administration_dynastic_influence_per_governor = -0.5
+
+fob_administration_dynastic_influence_total = {
+	value = fob_administration_imperial_house_governor_count
+	multiply = fob_administration_dynastic_influence_per_governor
+}
+
+# How many of the most efficient governors gain a claim when a Meritocratic ruler changes.
+fob_administration_meritocratic_claimants = 5
+
+# Percent chance each year that an eligible Meritocratic governor becomes Loyal.
+fob_administration_loyal_chance = 25
+
+# Monthly influence the Unbiased ruler pays per landed vassal of their dynasty.
+fob_administration_balanced_influence_per_vassal = -0.3
+
+fob_administration_dynasty_landed_vassal_count = {
+	value = 0
+	every_vassal = {
+		limit = {
+			is_landed = yes
+			exists = dynasty
+			dynasty ?= root.dynasty
+		}
+		add = 1
+	}
+}
+
+fob_administration_balanced_influence_total_presented = {
+	value = fob_administration_dynasty_landed_vassal_count
+	multiply = fob_administration_balanced_influence_per_vassal
+	multiply = -1
+}
+
+# How many runners-up for the title gain a claim when an Unbiased ruler changes.
+# Uses Fate of Byzantium's "Emperor Additional Succession Claims" game rule (default four).
+fob_administration_balanced_claimants = {
+	value = 0
+	if = {
+		limit = { has_game_rule = admin_gov_succession_claims_one }
+		add = 1
+	}
+	else_if = {
+		limit = { has_game_rule = admin_gov_succession_claims_two }
+		add = 2
+	}
+	else_if = {
+		limit = { has_game_rule = admin_gov_succession_claims_three }
+		add = 3
+	}
+	else_if = {
+		limit = { has_game_rule = admin_gov_succession_claims_four }
+		add = 4
+	}
+}
+
+
+fob_administration_dynastic_influence_total_presented = {
+	value = fob_administration_dynastic_influence_total
+	multiply = -1
+}
+
+# Governors of the ruler's house who like the ruler each give +1 monthly influence (vanilla).
+fob_administration_friendly_house_governor_count = {
+	value = 0
+	every_vassal = {
+		limit = {
+			is_governor = yes
+			exists = house
+			house ?= root.house
+			opinion = {
+				target = root
+				value > 0
+			}
+		}
+		add = 1
+	}
+}

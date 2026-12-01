@@ -40,4 +40,75 @@
 			activate_struggle_catalyst = catalyst_byz_loss_control_greek_region_over_time
 		}
 	}
+	
+	# FoB 1.2: yearly drift (optimism -> stagnation, stagnation -> decline). Root = the struggle.
+	# Each tick only fires if the current phase lists that catalyst.
+	if = {
+		limit = {
+			exists = title:e_byzantium.holder
+			OR = {
+				phase_has_catalyst = catalyst_byz_treasury_bankrupt_over_time
+				phase_has_catalyst = catalyst_byz_major_epidemic_over_time
+				phase_has_catalyst = catalyst_byz_defensive_war_over_time
+			}
+		}
+		title:e_byzantium.holder = { save_scope_as = byz_emperor }
+		
+		# Imperial treasury in debt: 2+ years of income is bankrupt, 5+ years is ruinous
+		if = {
+			limit = {
+				phase_has_catalyst = catalyst_byz_treasury_major_bankrupt_over_time
+				scope:byz_emperor = { treasury_debt_level >= byz_struggle_treasury_major_debt_level }
+			}
+			activate_struggle_catalyst = {
+				catalyst = catalyst_byz_treasury_major_bankrupt_over_time
+				character = scope:byz_emperor
+			}
+		}
+		else_if = {
+			limit = {
+				phase_has_catalyst = catalyst_byz_treasury_bankrupt_over_time
+				scope:byz_emperor = { treasury_debt_level >= byz_struggle_treasury_debt_level }
+			}
+			activate_struggle_catalyst = {
+				catalyst = catalyst_byz_treasury_bankrupt_over_time
+				character = scope:byz_emperor
+			}
+		}
+		
+		# A major (or worse) epidemic inside the emperor's realm
+		if = {
+			limit = {
+				phase_has_catalyst = catalyst_byz_major_epidemic_over_time
+				scope:byz_emperor = {
+					any_sub_realm_county = {
+						title_province = {
+							any_province_epidemic = { outbreak_intensity >= major }
+						}
+					}
+				}
+			}
+			activate_struggle_catalyst = {
+				catalyst = catalyst_byz_major_epidemic_over_time
+				character = scope:byz_emperor
+			}
+		}
+		
+		# The empire is defending against an outside attacker (civil wars count separately)
+		if = {
+			limit = {
+				phase_has_catalyst = catalyst_byz_defensive_war_over_time
+				scope:byz_emperor = {
+					any_character_war = {
+						primary_defender = scope:byz_emperor
+						using_civil_war_cb_trigger = no
+					}
+				}
+			}
+			activate_struggle_catalyst = {
+				catalyst = catalyst_byz_defensive_war_over_time
+				character = scope:byz_emperor
+			}
+		}
+	}
 }

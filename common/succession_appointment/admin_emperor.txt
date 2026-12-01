@@ -1,8 +1,8 @@
 ﻿admin_emperor = {
 	default_candidates = { holder_close_family landed_vassal }
-	
+
 	allow_children = yes
-	
+
 	candidate_score = {
 		value = {
 			add = appointment_score_base
@@ -35,7 +35,7 @@
 					desc = geriatric_candidate_desc
 				}
 			}
-			
+
 			# SKILLS
 			add = {
 				value = {
@@ -44,11 +44,11 @@
 					add = martial
 					add = intrigue
 					add = stewardship
-					multiply = 2
+					multiply = 1
 				}
 				desc = sum_of_skills_desc
 			}
-			
+
 			# TRAITS
 			if = {
 				limit = {
@@ -72,28 +72,28 @@
 			if = {
 				limit = { has_trait = clubfooted }
 				subtract = {
-					value = 15
+					value = 30
 					desc = trait_clubfooted
 				}
 			}
 			if = {
 				limit = { has_trait = dwarf }
 				subtract = {
-					value = 15
+					value = 30
 					desc = trait_dwarf
 				}
 			}
 			if = {
 				limit = { has_trait = hunchbacked }
 				subtract = {
-					value = 15
+					value = 30
 					desc = trait_hunchbacked
 				}
 			}
 			if = {
 				limit = { has_trait = lisping }
 				subtract = {
-					value = 20
+					value = 30
 					desc = trait_lisping
 				}
 			}
@@ -175,8 +175,11 @@
 			# SINFUL
 			if = {
 				limit = {
-					exists = top_liege.primary_title.state_faith
-					num_sinful_traits = 1
+					exists = top_liege.primary_title.state_rite
+					num_sinful_traits = {
+						value = 1
+						target = top_liege.primary_title.state_rite
+					}
 				}
 				subtract = {
 					value = 50
@@ -185,8 +188,11 @@
 			}
 			else_if = {
 				limit = {
-					exists = top_liege.primary_title.state_faith
-					num_sinful_traits = 2
+					exists = top_liege.primary_title.state_rite
+					num_sinful_traits = {
+						value = 2
+						target = top_liege.primary_title.state_rite
+					}
 				}
 				subtract = {
 					value = 100
@@ -195,8 +201,11 @@
 			}
 			else_if = {
 				limit = {
-					exists = top_liege.primary_title.state_faith
-					num_sinful_traits >= 3
+					exists = top_liege.primary_title.state_rite
+					num_sinful_traits = {
+						value >= 3
+						target = top_liege.primary_title.state_rite
+					}
 				}
 				# the devil shouldn't be able to win
 				subtract = {
@@ -207,8 +216,11 @@
 			# VIRTUE
 			if = {
 				limit = {
-					exists = top_liege.primary_title.state_faith
-					num_virtuous_traits = 1
+					exists = top_liege.primary_title.state_rite
+					num_virtuous_traits = {
+						value = 1
+						target = top_liege.primary_title.state_rite
+					}
 				}
 				add = {
 					value = 25
@@ -217,8 +229,11 @@
 			}
 			else_if = {
 				limit = {
-					exists = top_liege.primary_title.state_faith
-					num_virtuous_traits = 2
+					exists = top_liege.primary_title.state_rite
+					num_virtuous_traits = {
+						value = 2
+						target = top_liege.primary_title.state_rite
+					}
 				}
 				add = {
 					value = 50
@@ -227,116 +242,18 @@
 			}
 			else_if = {
 				limit = {
-					exists = top_liege.primary_title.state_faith
-					num_virtuous_traits >= 3
+					exists = top_liege.primary_title.state_rite
+					num_virtuous_traits = {
+						value >= 3
+						target = top_liege.primary_title.state_rite
+					}
 				}
 				add = {
 					value = 100
 					desc = state_faith_virtuous_traits
 				}
 			}
-			# CRIMINAL
-			if = {
-				limit = {
-					has_trait = deviant
-					trait_is_criminal_in_rite_trigger = { TRAIT = trait:deviant RITE = rite GENDER_CHARACTER = root }
-				}
-				add = {
-					value = -50
-					desc = "deviant_and_criminal_desc"
-				}
-			}
-			if = {
-				limit = {
-					has_trait = incestuous
-					trait_is_criminal_in_rite_trigger = { TRAIT = trait:incestuous RITE = rite GENDER_CHARACTER = root }
-				}
-				add = {
-					value = -50
-					desc = "incestuous_and_criminal_desc"
-				}
-			}
-			if = {
-				limit = {
-					has_trait = sodomite
-					trait_is_criminal_in_rite_trigger = { TRAIT = trait:sodomite RITE = rite GENDER_CHARACTER = root }
-				}
-				add = {
-					value = -50
-					desc = "sodomite_and_criminal_desc"
-				}
-			}
-			if = {
-				limit = {
-					has_trait = cannibal
-					trait_is_criminal_in_rite_trigger = { TRAIT = trait:cannibal RITE = rite GENDER_CHARACTER = root }
-				}
-				add = {
-					value = -50
-					desc = "cannibal_and_criminal_desc"
-				}
-			}
-			if = {
-				limit = {
-					has_trait = kinslayer_1
-					trait_is_criminal_in_rite_trigger = { TRAIT = trait:kinslayer_1 RITE = rite GENDER_CHARACTER = root }
-				}
-				add = {
-					value = -30
-					desc = "kinslayer_1_and_criminal_desc"
-				}
-			}
-			if = {
-				limit = {
-					has_trait = kinslayer_2
-					trait_is_criminal_in_rite_trigger = { TRAIT = trait:kinslayer_2 RITE = rite GENDER_CHARACTER = root }
-				}
-				add = {
-					value = -30
-					desc = "kinslayer_2_and_criminal_desc"
-				}
-			}
-			if = {
-				limit = {
-					has_trait = kinslayer_3
-					trait_is_criminal_in_rite_trigger = { TRAIT = trait:kinslayer_3 RITE = rite GENDER_CHARACTER = root }
-				}
-				add = {
-					value = -30
-					desc = "kinslayer_3_and_criminal_desc"
-				}
-			}
-			if = {
-				limit = {
-					has_trait = witch
-					trait_is_criminal_in_rite_trigger = { TRAIT = trait:witch RITE = rite GENDER_CHARACTER = root }
-				}
-				add = {
-					value = -50
-					desc = "witch_and_criminal_desc"
-				}
-			}
-			if = {
-				limit = {
-					has_trait = adulterer
-					trait_is_criminal_in_rite_trigger = { TRAIT = trait:adulterer RITE = rite GENDER_CHARACTER = root }
-				}
-				add = {
-					value = -30
-					desc = "adulterer_and_criminal_desc"
-				}
-			}
-			if = {
-				limit = {
-					has_trait = fornicator
-					trait_is_criminal_in_rite_trigger = { TRAIT = trait:fornicator RITE = rite GENDER_CHARACTER = root }
-				}
-				add = {
-					value = -30
-					desc = "fornicator_and_criminal_desc"
-				}
-			}
-			
+			# CRIMINAL: handled by vanilla appointment_score_base in 1.21
 			# COUNCIL POSITIONS
 			if = {
 				limit = {
@@ -361,7 +278,7 @@
 					desc = councillor_position_desc
 				}
 			}
-			
+
 			# COURT POSITIONS
 			if = {
 				limit = {
@@ -390,7 +307,7 @@
 					desc = court_position_succession_desc
 				}
 			}
-			
+
 			# RITE HOSTILITY
 			if = {
 				limit = {
@@ -449,18 +366,19 @@
 					desc = evil_faith_sucession_desc
 				}
 			}
-			
+
 			if = { # Score for house members of the emperor is affected by the capital's popular opinion
 				limit = {
 					exists = top_liege.house
 					house ?= top_liege.house
+					exists = top_liege.capital_county
 				}
 				add = {
-					value = top_liege.capital_county.county_holder_opinion
+					value = top_liege.capital_county.popular_opinion
 					desc = popular_opinion_in_capital_desc
 				}
 			}
-			
+
 			# LIFESTYLE PERKS
 			if = {
 				limit = { has_perk = dignitas_perk }
@@ -469,7 +387,7 @@
 					desc = dignitas_perk_name
 				}
 			}
-			
+
 			# TITLE TIER
 			if = {
 				limit = {
@@ -491,7 +409,7 @@
 					desc = kingdom_tier_desc
 				}
 			}
-			
+
 			# DIFFERENT CULTURE FROM IMPERIAL CAPITAL
 			if = {
 				limit = {
@@ -568,7 +486,7 @@
 					desc = accepted_foreign_culture
 				}
 			}
-			
+
 			# ELDEST ELIGIBLE CHILD OF EMPEROR
 			if = {
 				limit = {
@@ -674,7 +592,7 @@
 					desc = imperial_same_house_desc
 				}
 			}
-			
+
 			# SPOUSE AND THEIR FAMILY
 			if = {
 				limit = {
@@ -699,7 +617,7 @@
 					desc = close_family_married_to_holder_desc
 				}
 			}
-			
+
 			# FRIENDS OF THE EMPEROR
 			if = {
 				limit = {
@@ -742,7 +660,7 @@
 					desc = "[powerful_family_rating|E]"
 				}
 			}
-			
+
 			# MODIFIERS
 			if = {
 				limit = {
@@ -753,7 +671,7 @@
 					desc = patriarch_support_2030_desc
 				}
 			}
-			
+
 			if = {
 				limit = { has_character_modifier = restored_greek_theme_modifier }
 				add = {
@@ -788,7 +706,7 @@
 					desc = boosted_by_sycophant_score_desc
 				}
 			}
-			
+
 			# Renounced imperial aspriations (from decision)
 			if = {
 				limit = {
@@ -802,17 +720,7 @@
 					desc = admin_renounced_throne
 				}
 			}
-			
-			if = {
-				limit = {
-					has_character_flag = child_of_previous_emperor_flag
-				}
-				add = {
-					value = 25
-					desc = child_prev_emperor_bonus
-				}
-			}
-			
+
 			add = appointment_score_final_factors
 			# ROUND THE NUMBER
 			divide = 1

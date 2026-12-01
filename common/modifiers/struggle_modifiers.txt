@@ -1,15 +1,15 @@
 ﻿byzantium_resurgent_modifier = {
 	icon = economy_positive
-	development_growth_factor = small_development_growth_gain
-	county_opinion_add = 10
-	monthly_county_control_growth_add = 0.05
+	prosperity_growth_factor = small_prosperity_growth_gain
+	popular_opinion_add = 10
+	monthly_control_change_when_below_baseline_add = 0.05
 	levy_size = 0.10
-	tax_mult = 0.10
+	all_tax_mult = 0.10
 }
 
 seljuk_invader_county_modifier = {
 	icon = economy_positive
-	tax_mult = 0.25
+	all_tax_mult = 0.25
 	levy_size = 0.25
-	development_growth_factor = medium_development_growth_gain
+	prosperity_growth_factor = medium_prosperity_growth_gain
 }

@@ -6,38 +6,44 @@
 			has_character_flag = $FLAG$
 		}
 	}
-	
+
 	# Do not join a new faction if I am already at war.
 	modifier = {
 		add = -1000
 		is_at_war = yes
 	}
-	
+
 	# Block characters from joining if they have a high opinion of the target
 	modifier = {
 		add = -1000
 		save_temporary_opinion_value_as = { name = target_opinion target = $FACTION_TARGET$ }
 		scope:target_opinion >= 80
 	}
-	
+
 	# Admin empire should not face new factions during ongoing faction wars
-	# removed this since its stupid
+	# FoB: removed the admin-realm 'already at war' faction blocker
+
+	# ACH host intent reward
+	modifier = {
+		add = -1000
+		has_character_modifier = ach_intent_faction_joining_prevention_modifier
+	}
 }
 
 admin_claimant_faction_modifiers = {
-	# State Faith
-	modifier = { # State Faith is preferred if Liege does not follow it
+	# State Rite
+	modifier = { # State Rite is preferred if Liege does not follow it
 		ep3_admin_faction_trigger = { FACTION_TARGET = $FACTION_TARGET$ } # Required for dlc context
-		NOT = { faith = $FACTION_TARGET$.faith }
-		faith = $FACTION_CLAIMANT$.faith
-		$FACTION_TARGET$.primary_title.state_faith ?= faith
+		NOT = { rite = $FACTION_TARGET$.rite }
+		rite = $FACTION_CLAIMANT$.rite
+		$FACTION_TARGET$.primary_title.state_rite ?= rite
 		add = 75
 		desc = FACTION_REASON_ADMIN_CLAIMANT_STATE_FAITH
 	}
-	modifier = { # Don't push a claimaint who doesn't follow the State Faith, especially when a zealot
+	modifier = { # Don't push a claimaint who doesn't follow the State Rite, especially when a zealot
 		ep3_admin_faction_trigger = { FACTION_TARGET = $FACTION_TARGET$ } # Required for dlc context
-		$FACTION_TARGET$.primary_title.state_faith ?= faith
-		$FACTION_CLAIMANT$.faith != faith
+		$FACTION_TARGET$.primary_title.state_rite ?= rite
+		$FACTION_CLAIMANT$.rite != rite
 		add = {
 			value = -40
 			if = {
@@ -224,8 +230,8 @@ admin_claimant_faction_modifiers = {
 			}
 			if = {
 				limit = {
-					$FACTION_CLAIMANT$ = { has_trait = lifestyle_scholar }
-					NOT = { $FACTION_TARGET$ = { has_trait = lifestyle_scholar } }
+					$FACTION_CLAIMANT$ = { has_trait = erudite }
+					NOT = { $FACTION_TARGET$ = { has_trait = erudite } }
 				}
 				add = 10
 			}
@@ -282,11 +288,14 @@ admin_claimant_faction_modifiers = {
 	## FOB
 	# Skill Relative
 	modifier = { # Directly compare the governor efficiency of liege to claimant
+		exists = $FACTION_CLAIMANT$
+		exists = $FACTION_TARGET$
 		ep3_admin_faction_trigger = { FACTION_TARGET = $FACTION_TARGET$ } # Required for dlc context
 		NOT = { this = $FACTION_CLAIMANT$ }
 		add = {
-			value = $FACTION_CLAIMANT$.governor_efficiency_score
-			subtract = $FACTION_TARGET$.governor_efficiency_score
+			value = $FACTION_CLAIMANT$.governor_efficiency
+			subtract = $FACTION_TARGET$.governor_efficiency
+			multiply = 200 # Let's make sure this has a fairly high impact
 		}
 		desc = FACTION_REASON_ADMIN_RELATIVE_SKILL
 	}
@@ -353,7 +362,7 @@ admin_claimant_faction_modifiers = {
 		$FACTION_CLAIMANT$ = {
 			has_trait = incestuous
 			exists = top_liege.primary_title.state_rite
-			trait_is_criminal_in_rite_trigger = { TRAIT = trait:incestuous RITE = $FACTION_TARGET$.rite GENDER_CHARACTER = $FACTION_CLAIMANT$ }
+			trait_is_criminal_in_rite_trigger = { TRAIT = trait:deviant RITE = $FACTION_TARGET$.rite GENDER_CHARACTER = $FACTION_CLAIMANT$ }
 		}
 		add = -20
 		desc = FACTION_REASON_ADMIN_CLAIMANT_INCESTUOUS_AND_CRIMINAL
@@ -363,7 +372,7 @@ admin_claimant_faction_modifiers = {
 		$FACTION_CLAIMANT$ = {
 			has_trait = sodomite
 			exists = top_liege.primary_title.state_rite
-			trait_is_criminal_in_rite_trigger = { TRAIT = trait:sodomite RITE = $FACTION_TARGET$.rite GENDER_CHARACTER = $FACTION_CLAIMANT$ }
+			trait_is_criminal_in_rite_trigger = { TRAIT = trait:deviant RITE = $FACTION_TARGET$.rite GENDER_CHARACTER = $FACTION_CLAIMANT$ }
 		}
 		add = -20
 		desc = FACTION_REASON_ADMIN_CLAIMANT_SODOMITE_AND_CRIMINAL
@@ -373,7 +382,7 @@ admin_claimant_faction_modifiers = {
 		$FACTION_CLAIMANT$ = {
 			has_trait = cannibal
 			exists = top_liege.primary_title.state_rite
-			trait_is_criminal_in_rite_trigger = { TRAIT = trait:cannibal RITE = $FACTION_TARGET$.rite GENDER_CHARACTER = $FACTION_CLAIMANT$ }
+			trait_is_criminal_in_rite_trigger = { TRAIT = trait:deviant RITE = $FACTION_TARGET$.rite GENDER_CHARACTER = $FACTION_CLAIMANT$ }
 		}
 		add = -20
 		desc = FACTION_REASON_ADMIN_CLAIMANT_CANNIBAL_AND_CRIMINAL
@@ -383,7 +392,7 @@ admin_claimant_faction_modifiers = {
 		$FACTION_CLAIMANT$ = {
 			has_trait = kinslayer_1
 			exists = top_liege.primary_title.state_rite
-			trait_is_criminal_in_rite_trigger = { TRAIT = trait:kinslayer_1 RITE = $FACTION_TARGET$.rite GENDER_CHARACTER = $FACTION_CLAIMANT$ }
+			trait_is_criminal_in_rite_trigger = { TRAIT = trait:deviant RITE = $FACTION_TARGET$.rite GENDER_CHARACTER = $FACTION_CLAIMANT$ }
 		}
 		add = -10
 		desc = FACTION_REASON_ADMIN_CLAIMANT_KINSLAYER_1_AND_CRIMINAL
@@ -393,7 +402,7 @@ admin_claimant_faction_modifiers = {
 		$FACTION_CLAIMANT$ = {
 			has_trait = kinslayer_2
 			exists = top_liege.primary_title.state_rite
-			trait_is_criminal_in_rite_trigger = { TRAIT = trait:kinslayer_2 RITE = $FACTION_TARGET$.rite GENDER_CHARACTER = $FACTION_CLAIMANT$ }
+			trait_is_criminal_in_rite_trigger = { TRAIT = trait:deviant RITE = $FACTION_TARGET$.rite GENDER_CHARACTER = $FACTION_CLAIMANT$ }
 		}
 		add = -20
 		desc = FACTION_REASON_ADMIN_CLAIMANT_KINSLAYER_2_AND_CRIMINAL
@@ -403,7 +412,7 @@ admin_claimant_faction_modifiers = {
 		$FACTION_CLAIMANT$ = {
 			has_trait = kinslayer_3
 			exists = top_liege.primary_title.state_rite
-			trait_is_criminal_in_rite_trigger = { TRAIT = trait:kinslayer_3 RITE = $FACTION_TARGET$.rite GENDER_CHARACTER = $FACTION_CLAIMANT$ }
+			trait_is_criminal_in_rite_trigger = { TRAIT = trait:deviant RITE = $FACTION_TARGET$.rite GENDER_CHARACTER = $FACTION_CLAIMANT$ }
 		}
 		add = -30
 		desc = FACTION_REASON_ADMIN_CLAIMANT_KINSLAYER_3_AND_CRIMINAL
@@ -413,7 +422,7 @@ admin_claimant_faction_modifiers = {
 		$FACTION_CLAIMANT$ = {
 			has_trait = witch
 			exists = top_liege.primary_title.state_rite
-			trait_is_criminal_in_rite_trigger = { TRAIT = trait:witch RITE = $FACTION_TARGET$.rite GENDER_CHARACTER = $FACTION_CLAIMANT$ }
+			trait_is_criminal_in_rite_trigger = { TRAIT = trait:deviant RITE = $FACTION_TARGET$.rite GENDER_CHARACTER = $FACTION_CLAIMANT$ }
 		}
 		add = -20
 		desc = FACTION_REASON_ADMIN_CLAIMANT_WITCH_AND_CRIMINAL
@@ -423,7 +432,7 @@ admin_claimant_faction_modifiers = {
 		$FACTION_CLAIMANT$ = {
 			has_trait = adulterer
 			exists = top_liege.primary_title.state_rite
-			trait_is_criminal_in_rite_trigger = { TRAIT = trait:adulterer RITE = $FACTION_TARGET$.rite GENDER_CHARACTER = $FACTION_CLAIMANT$ }
+			trait_is_criminal_in_rite_trigger = { TRAIT = trait:deviant RITE = $FACTION_TARGET$.rite GENDER_CHARACTER = $FACTION_CLAIMANT$ }
 		}
 		add = -20
 		desc = FACTION_REASON_ADMIN_CLAIMANT_ADULTERER_AND_CRIMINAL
@@ -441,7 +450,9 @@ admin_claimant_faction_modifiers = {
 	# Born in Purple
 	modifier = { # Prefer a claimant who is born in the purple when the liege is not
 		ep3_admin_faction_trigger = { FACTION_TARGET = $FACTION_TARGET$ } # Required for dlc context
-		$FACTION_TARGET$.primary_title = title:e_byzantium
+		$FACTION_TARGET$ = {
+			is_eastern_roman_emperor_primary_title_trigger = yes
+		}
 		$FACTION_CLAIMANT$ = { has_trait = born_in_the_purple }
 		NOT = {
 			$FACTION_TARGET$ = { has_trait = born_in_the_purple }

@@ -3,10 +3,7 @@
 	icon = sultan_rum.dds
 	flag = sultan_rum_bonuses_modifier
 	
-	men_at_arms_maintenance = -0.2
-	levy_size = 0.1
-	monthly_income = 1
-	monthly_prestige = 1
+	men_at_arms_maintenance = -0.25
 	islam_religion_opinion = 5
 	
 	# ai only stuff
@@ -25,16 +22,11 @@ sultan_rum = {
 	icon = sultan_rum.dds
 	flag = sultan_rum_bonuses_modifier
 	
-	men_at_arms_maintenance = -0.33
-	levy_size = 0.33
+	men_at_arms_maintenance = -0.25
 	archer_cavalry_damage_mult = 0.33
-	monthly_income = 2
 	tolerance_advantage_mod = 10
-	men_at_arms_cap = 1 # how many maa slots
-	men_at_arms_limit = 1 # how many maa per stack
-	monthly_prestige = 2
 	monthly_piety = 2
-	islam_religion_opinion = 30
+	islam_religion_opinion = 10
 	
 	# ai only stuff
 	ai_war_cooldown = -0.5
@@ -52,14 +44,9 @@ sultan_rum_major = {
 	icon = sultan_rum.dds
 	flag = sultan_rum_bonuses_modifier
 	
-	men_at_arms_maintenance = -0.5
-	levy_size = 0.5
-	monthly_income = 5
+	men_at_arms_maintenance = -0.25
 	tolerance_advantage_mod = 10
-	men_at_arms_cap = 2 # how many maa slots
-	men_at_arms_limit = 2 # how many maa per stack
-	monthly_prestige = 3
-	islam_religion_opinion = 50
+	islam_religion_opinion = 20
 	
 	# ai only stuff
 	ai_war_cooldown = -0.5

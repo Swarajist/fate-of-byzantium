@@ -10,7 +10,7 @@
 	is_secret = yes
 	maximum_breaches = 5
 	cooldown = { years = 5 }
-	
+
 	# Parameters
 	speed_per_skill_point = t2_spsp_owner_value
 	speed_per_target_skill_point = t2_spsp_target_value
@@ -19,14 +19,14 @@
 	base_maximum_success = t2_base_max_success_value
 	phases_per_agent_charge = 1
 	success_chance_growth_per_skill_point = t2_scgpsp_value
-	
+
 	# Core Triggers
 	allow = {
 		is_adult = yes
 		is_imprisoned = no
 		government_has_mechanic = administrative
 	}
-	
+
 	valid = {
 		scope:target = {
 			government_has_mechanic = administrative
@@ -36,23 +36,16 @@
 			primary_title.tier >= tier_empire
 			top_liege.primary_title = prev.top_liege.primary_title # This hides the tooltip
 		}
-		
+
 		# If liege has the tradition "Palace Politics" you cannot be unfit to rule
 		trigger_if = {
 			limit = {
 				scope:target.culture = { has_cultural_parameter = physical_disfigurement_blocks_inheritance }
 			}
-			NOR = {
-				has_trait = disfigured
-				has_trait = incapable
-				has_trait = blind
-				has_trait = eunuch_1
-				has_trait = beardless_eunuch
-				has_trait = disinherited
-			}
+			valid_for_byz_succession_trigger = yes
 		}
 	}
-	
+
 	# Agents
 	agent_leave_threshold = -25
 	agent_join_chance = {
@@ -61,9 +54,9 @@
 		ai_agent_join_chance_hostile_general_suite_modifier = yes
 	}
 	valid_agent = { is_valid_agent_standard_trigger = yes }
-	agent_groups_owner_perspective = { courtiers peer_vassals vassals councillors }
+	agent_groups_owner_perspective = { courtiers peer_vassals vassals councillors puppets }
 	agent_groups_target_character_perspective = { courtiers vassals }
-	
+
 	odds_prediction = {
 		add = hostile_scheme_base_odds_prediction_target_is_char_value
 		add = odds_skill_contribution_intrigue_value
@@ -72,58 +65,25 @@
 		add = odds_depose_scheme_misc_value
 		min = 0
 	}
-	
+
 	# Base Chances
 	base_success_chance = {
 		base = 0
-		
+
 		scheme_type_skill_success_chance_modifier = { SKILL = INTRIGUE }
-		
+
 		# Countermeasures
-		apply_calculated_scheme_success_chance_adjustments_modifier = yes
-		
-		# Spiritual Head of Faith
-		modifier = {
-			add = -30
-			desc = "SCHEME_VS_SPIRITUAL_HOF"
-			scope:target = {
-				faith = scope:owner.faith
-				faith = {
-					has_doctrine = doctrine_spiritual_head
-				}
-				faith = {
-					religious_head ?= {
-						this = scope:target
-					}
-				}
-			}
-		}
-		
-		# Sponsored Inspiration
-		modifier = {
-			add = -15
-			desc = target_has_sponsored_inspiration
-			scope:target = {
-				inspiration ?= { exists = inspiration_sponsor }
-			}
-		}
-		
+		apply_political_scheme_success_chance_adjustments_modifier = yes
+
+		dangerous_hostile_scheme_base_chance_modifier = yes
+
 		# Family Feud
 		house_feud_hostile_scheme_success_modifier = yes
-		
+
 		# Diarchs are better at schemes within their liege's realm
 		diarch_scheming_within_realm_bonus_modifier = yes
-		
-		# Modifiers
-		modifier = {
-			scope:owner = {
-				has_character_modifier = united_political_agents_modifier
-				is_vassal_of = scope:target
-			}
-			desc = united_political_agents_modifier
-			add = 15
-		}
-		
+
+		political_scheme_base_chance_modifier = yes
 		modifier = {
 			scope:owner.house = { is_dominant_family = yes }
 			add = {
@@ -132,7 +92,7 @@
 			}
 		}
 	}
-	
+
 	# On Actions
 	on_start = {
 		set_variable = {
@@ -209,7 +169,7 @@
 			}
 		}
 	}
-	
+
 	## Ongoing
 	on_monthly = {
 		hostile_scheme_monthly_discovery_chance_effect = yes

@@ -20,7 +20,11 @@ admin_japan_effect = {
 			exists = title:e_japan.holder
 		}
 		title:e_japan.holder = {
+			# remove primo
 			asia_admin_title_effect = yes
+		}
+		title:e_japan = {
+			remove_title_law = single_heir_succession_law
 		}
 	}
 }
@@ -75,11 +79,7 @@ asia_admin_title_effect = {
 		every_vassal_or_below = {
 			if = {
 				limit = {
-					OR = {
-						government_has_flag = government_is_feudal
-						government_has_flag = government_is_clan
-						government_has_flag = government_is_japan_feudal
-					}
+					government_has_flag = government_is_feudal
 				}
 				change_to_administrative_effect = yes
 			}

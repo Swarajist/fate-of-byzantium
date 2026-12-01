@@ -13,16 +13,19 @@
  setting_fate_of_byzantium_struggle_1178_decline: "Decline" #NT!
  setting_fate_of_byzantium_struggle_1178_decline_desc: "The struggle will start in the #Z Decline#! phase in the 1178 start" #NT!
   
- rule_admin_gov_succession_claims: "Fate of Byzantium: Emperor Additional Succession Claims" #NT!
- setting_admin_gov_succession_claims_none: "No additional claims" #NT!
- setting_admin_gov_succession_claims_none_desc: "There will be no additional succession claims" #NT!
- setting_admin_gov_succession_claims_one: "One" #NT!
- setting_admin_gov_succession_claims_one_desc: "Successions in Empire tiered admin titles will give an unpressed claim to the person in #Z second#! place" #NT!
- setting_admin_gov_succession_claims_two: "Two" #NT!
- setting_admin_gov_succession_claims_two_desc: "Successions in Empire tiered admin titles will give an unpressed claim to the person in #Z second#! and #Z third#! place" #NT!
- setting_admin_gov_succession_claims_three: "Three" #NT!
- setting_admin_gov_succession_claims_three_desc: "Successions in Empire tiered admin titles will give an unpressed claim to the person in #Z second#!, #Z third#! and #Z fourth#! place" #NT!
   
+ rule_admin_gov_succession_claims: "Fate of Byzantium: derechos de sucesión imperiales adicionales"
+ setting_admin_gov_succession_claims_none: "Sin derechos adicionales"
+ setting_admin_gov_succession_claims_none_desc: "Una Administración imparcial no otorga derechos cuando cambia el gobernante" #NT!
+ setting_admin_gov_succession_claims_one: "Uno"
+ setting_admin_gov_succession_claims_one_desc: "Con una Administración imparcial, un cambio de gobernante otorga un derecho no reivindicado al candidato en #Z segundo#! lugar" #NT!
+ setting_admin_gov_succession_claims_two: "Dos"
+ setting_admin_gov_succession_claims_two_desc: "Con una Administración imparcial, un cambio de gobernante otorga un derecho no reivindicado a los candidatos en #Z segundo#! y #Z tercer#! lugar" #NT!
+ setting_admin_gov_succession_claims_three: "Tres"
+ setting_admin_gov_succession_claims_three_desc: "Con una Administración imparcial, un cambio de gobernante otorga un derecho no reivindicado a los candidatos en #Z segundo#!, #Z tercer#! y #Z cuarto#! lugar" #NT!
+ setting_admin_gov_succession_claims_four: "Cuatro"
+ setting_admin_gov_succession_claims_four_desc: "Con una Administración imparcial, un cambio de gobernante otorga un derecho no reivindicado a los candidatos en #Z segundo#!, #Z tercer#!, #Z cuarto#! y #Z quinto#! lugar"
+ 
  rule_admin_gov_child_claims: "Fate of Byzantium: Emperor Succession Inheritance Claims" #NT!
  setting_admin_gov_child_claims_no_change: "No Change" #NT!
  setting_admin_gov_child_claims_no_change_desc: "No changes will be made to inheritance claims within Admin Empires" #NT!

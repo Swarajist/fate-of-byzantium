@@ -1,0 +1,73 @@
+﻿# Fate of Byzantium: re-evaluate the automatic Administration law and apply its effects.
+# Appended to vanilla on_actions through `on_actions`, so nothing vanilla is overridden.
+
+yearly_playable_pulse = {
+	on_actions = {
+		fob_administration_yearly_update
+	}
+}
+
+on_game_start = {
+	on_actions = {
+		fob_administration_game_start_update
+	}
+}
+
+on_title_gain = {
+	on_actions = {
+		fob_administration_on_ruler_change
+		fob_administration_on_new_ruler
+	}
+}
+
+# root = playable character
+fob_administration_yearly_update = {
+	trigger = { fob_administration_applies_trigger = yes }
+	effect = { fob_administration_refresh_effect = yes }
+}
+
+# The Administration scripts read `root` as the ruler, so each ruler gets their own on_action.
+fob_administration_game_start_update = {
+	effect = {
+		every_independent_ruler = {
+			limit = { fob_administration_applies_trigger = yes }
+			trigger_event = {
+				on_action = fob_administration_yearly_update
+				days = 1
+			}
+		}
+	}
+}
+
+# root = the new holder, scope:title = the title, scope:previous_holder = the ruler it passed from.
+# Any change of ruler (death, faction demand, abdication, usurpation...) of a realm whose
+# Administration is recorded on this title hands out that Administration's claims.
+fob_administration_on_ruler_change = {
+	trigger = {
+		exists = scope:title.var:fob_administration
+		exists = scope:previous_holder
+		NOT = { scope:previous_holder = root }
+		fob_administration_applies_trigger = yes
+	}
+	effect = {
+		scope:title = { save_scope_as = fob_admin_title }
+		scope:previous_holder = { save_scope_as = fob_old_ruler }
+		save_scope_as = fob_realm_ruler
+		save_scope_as = fob_successor
+		fob_administration_succession_claims_effect = yes
+	}
+}
+
+# root = the new holder. Give a new ruler their Administration's modifiers straight away.
+fob_administration_on_new_ruler = {
+	trigger = {
+		scope:title = root.primary_title
+		fob_administration_applies_trigger = yes
+	}
+	effect = {
+		trigger_event = {
+			on_action = fob_administration_yearly_update
+			days = 1
+		}
+	}
+}

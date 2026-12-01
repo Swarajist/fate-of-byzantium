@@ -13,16 +13,19 @@
  setting_fate_of_byzantium_struggle_1178_decline: "Decline" #NT!
  setting_fate_of_byzantium_struggle_1178_decline_desc: "The struggle will start in the #Z Decline#! phase in the 1178 start" #NT!
   
- rule_admin_gov_succession_claims: "Fate of Byzantium: Emperor Additional Succession Claims" #NT!
- setting_admin_gov_succession_claims_none: "No additional claims" #NT!
- setting_admin_gov_succession_claims_none_desc: "There will be no additional succession claims" #NT!
- setting_admin_gov_succession_claims_one: "One" #NT!
- setting_admin_gov_succession_claims_one_desc: "Successions in Empire tiered admin titles will give an unpressed claim to the person in #Z second#! place" #NT!
- setting_admin_gov_succession_claims_two: "Two" #NT!
- setting_admin_gov_succession_claims_two_desc: "Successions in Empire tiered admin titles will give an unpressed claim to the person in #Z second#! and #Z third#! place" #NT!
- setting_admin_gov_succession_claims_three: "Three" #NT!
- setting_admin_gov_succession_claims_three_desc: "Successions in Empire tiered admin titles will give an unpressed claim to the person in #Z second#!, #Z third#! and #Z fourth#! place" #NT!
   
+ rule_admin_gov_succession_claims: "Fate of Byzantium: 황제 계승 추가 명분"
+ setting_admin_gov_succession_claims_none: "추가 명분 없음"
+ setting_admin_gov_succession_claims_none_desc: "공정 행정에서는 통치자가 바뀌어도 명분을 주지 않습니다" #NT!
+ setting_admin_gov_succession_claims_one: "하나"
+ setting_admin_gov_succession_claims_one_desc: "공정 행정에서는 통치자가 바뀌면 #Z 2위#! 후보가 미공시 명분을 얻습니다" #NT!
+ setting_admin_gov_succession_claims_two: "둘"
+ setting_admin_gov_succession_claims_two_desc: "공정 행정에서는 통치자가 바뀌면 #Z 2위#!와 #Z 3위#! 후보가 미공시 명분을 얻습니다" #NT!
+ setting_admin_gov_succession_claims_three: "셋"
+ setting_admin_gov_succession_claims_three_desc: "공정 행정에서는 통치자가 바뀌면 #Z 2위#!, #Z 3위#!, #Z 4위#! 후보가 미공시 명분을 얻습니다" #NT!
+ setting_admin_gov_succession_claims_four: "넷"
+ setting_admin_gov_succession_claims_four_desc: "공정 행정에서는 통치자가 바뀌면 #Z 2위#!, #Z 3위#!, #Z 4위#!, #Z 5위#! 후보가 미공시 명분을 얻습니다"
+ 
  rule_admin_gov_child_claims: "Fate of Byzantium: Emperor Succession Inheritance Claims" #NT!
  setting_admin_gov_child_claims_no_change: "No Change" #NT!
  setting_admin_gov_child_claims_no_change_desc: "No changes will be made to inheritance claims within Admin Empires" #NT!

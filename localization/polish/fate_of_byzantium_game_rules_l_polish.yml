@@ -13,16 +13,19 @@
  setting_fate_of_byzantium_struggle_1178_decline: "Decline" #NT!
  setting_fate_of_byzantium_struggle_1178_decline_desc: "The struggle will start in the #Z Decline#! phase in the 1178 start" #NT!
   
- rule_admin_gov_succession_claims: "Fate of Byzantium: Emperor Additional Succession Claims" #NT!
- setting_admin_gov_succession_claims_none: "No additional claims" #NT!
- setting_admin_gov_succession_claims_none_desc: "There will be no additional succession claims" #NT!
- setting_admin_gov_succession_claims_one: "One" #NT!
- setting_admin_gov_succession_claims_one_desc: "Successions in Empire tiered admin titles will give an unpressed claim to the person in #Z second#! place" #NT!
- setting_admin_gov_succession_claims_two: "Two" #NT!
- setting_admin_gov_succession_claims_two_desc: "Successions in Empire tiered admin titles will give an unpressed claim to the person in #Z second#! and #Z third#! place" #NT!
- setting_admin_gov_succession_claims_three: "Three" #NT!
- setting_admin_gov_succession_claims_three_desc: "Successions in Empire tiered admin titles will give an unpressed claim to the person in #Z second#!, #Z third#! and #Z fourth#! place" #NT!
   
+ rule_admin_gov_succession_claims: "Fate of Byzantium: dodatkowe roszczenia do sukcesji cesarskiej"
+ setting_admin_gov_succession_claims_none: "Brak dodatkowych roszczeń"
+ setting_admin_gov_succession_claims_none_desc: "Administracja bezstronna nie daje żadnych roszczeń przy zmianie władcy" #NT!
+ setting_admin_gov_succession_claims_one: "Jeden"
+ setting_admin_gov_succession_claims_one_desc: "W administracji bezstronnej zmiana władcy daje niewysunięte roszczenie kandydatowi na #Z drugim#! miejscu" #NT!
+ setting_admin_gov_succession_claims_two: "Dwa"
+ setting_admin_gov_succession_claims_two_desc: "W administracji bezstronnej zmiana władcy daje niewysunięte roszczenie kandydatom na #Z drugim#! i #Z trzecim#! miejscu" #NT!
+ setting_admin_gov_succession_claims_three: "Trzy"
+ setting_admin_gov_succession_claims_three_desc: "W administracji bezstronnej zmiana władcy daje niewysunięte roszczenie kandydatom na #Z drugim#!, #Z trzecim#! i #Z czwartym#! miejscu" #NT!
+ setting_admin_gov_succession_claims_four: "Cztery"
+ setting_admin_gov_succession_claims_four_desc: "W administracji bezstronnej zmiana władcy daje niewysunięte roszczenie kandydatom na #Z drugim#!, #Z trzecim#!, #Z czwartym#! i #Z piątym#! miejscu"
+ 
  rule_admin_gov_child_claims: "Fate of Byzantium: Emperor Succession Inheritance Claims" #NT!
  setting_admin_gov_child_claims_no_change: "No Change" #NT!
  setting_admin_gov_child_claims_no_change_desc: "No changes will be made to inheritance claims within Admin Empires" #NT!

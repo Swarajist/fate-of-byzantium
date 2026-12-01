@@ -1,0 +1,13 @@
+﻿# Fate of Byzantium: who runs the provinces. Set automatically from the realm's governors,
+# never by hand: every law's can_pass fails. The group stays openable so the Change Law
+# window can list all four administrations with their requirements and the realm's numbers.
+# See common/laws/fob_administration_laws.txt.
+fob_administration_laws = {
+	default = fob_administration_balanced_law
+	cumulative = no
+	flag = admin_law
+
+	can_have_group = {
+		fob_administration_applies_trigger = yes
+	}
+}

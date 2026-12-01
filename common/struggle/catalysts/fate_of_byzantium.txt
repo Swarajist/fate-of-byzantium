@@ -3,23 +3,12 @@ catalyst_byz_control_struggle_region_over_time = {}
 catalyst_byz_major_control_struggle_region_over_time = {}
 
 # stagnation
-catalyst_challenge_status_scheme = {}
-catalyst_promote_scheme = {}
-catalyst_slander_scheme = {}
 catalyst_damage_legitimacy_scheme = {}
-catalyst_foster_legitimacy_scheme = {}
 catalyst_raid_estate_scheme = {}
 catalyst_dispute_border_scheme = {}
 catalyst_subsume_governorship_scheme = {}
-catalyst_ingratiate_family_scheme = {}
 catalyst_depose_scheme = {}
 catalyst_political_scheme_against_emperor = {}
-catalyst_expand_power_base_scheme = {}
-catalyst_influence_candidate_interaction = {}
-catalyst_request_appointment_interaction = {}
-catalyst_request_council_interaction = {}
-catalyst_boost_efficiency_interaction = {}
-catalyst_damage_efficiency_interaction = {}
 catalyst_force_governor_removal_interaction = {}
 catalyst_force_retirement_interaction = {}
 
@@ -27,3 +16,13 @@ catalyst_force_retirement_interaction = {}
 catalyst_byz_loss_control_greek_region_over_time = {}
 catalyst_byz_major_loss_control_greek_region_over_time = {}
 catalyst_no_byz_emperor = {}
+
+# optimism -> decline (FoB 1.2)
+catalyst_byz_treasury_bankrupt_over_time = {}
+catalyst_byz_treasury_major_bankrupt_over_time = {}
+catalyst_byz_faction_war_declared = {}
+catalyst_byz_major_epidemic_over_time = {}
+catalyst_byz_defensive_war_over_time = {}
+catalyst_byz_imperial_treasury_embezzled = {}
+catalyst_byz_realm_county_gained = {}
+catalyst_byz_emperor_murdered = {}

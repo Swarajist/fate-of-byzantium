@@ -1,0 +1,211 @@
+﻿# Fate of Byzantium: automatic Administration law and its effects.
+# Root = the ruler throughout (every entry point is an on_action whose root is that ruler),
+# so `root` below always means the ruler whose realm is being administered.
+
+# Yearly: pick the Administration, renew its lasting effects, record it on the primary title.
+fob_administration_refresh_effect = {
+	fob_administration_update_effect = yes
+	fob_administration_clear_effect = yes
+	fob_administration_apply_effect = yes
+	fob_administration_record_effect = yes
+}
+
+# Pick the Administration that matches the governors; run what happens on taking effect.
+fob_administration_update_effect = {
+	if = {
+		limit = { fob_administration_applies_trigger = yes }
+		if = {
+			limit = {
+				fob_administration_is_dynastic_trigger = yes
+				NOT = { has_realm_law = fob_administration_dynastic_law }
+			}
+			add_realm_law_skip_effects = fob_administration_dynastic_law
+			fob_administration_taken_effect_effect = { LAW = fob_administration_dynastic_law }
+		}
+		else_if = {
+			limit = {
+				fob_administration_is_meritocratic_trigger = yes
+				NOT = { has_realm_law = fob_administration_meritocratic_law }
+			}
+			add_realm_law_skip_effects = fob_administration_meritocratic_law
+			fob_administration_taken_effect_effect = { LAW = fob_administration_meritocratic_law }
+		}
+		else_if = {
+			limit = {
+				fob_administration_is_balanced_trigger = yes
+				NOT = { has_realm_law = fob_administration_balanced_law }
+			}
+			add_realm_law_skip_effects = fob_administration_balanced_law
+			fob_administration_taken_effect_effect = { LAW = fob_administration_balanced_law }
+		}
+	}
+}
+
+# Tell the player when the Administration changes. LAW = the law that was just added.
+fob_administration_taken_effect_effect = {
+	if = {
+		limit = { is_ai = no }
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = fob_administration_changed_toast
+			desc = $LAW$
+			left_icon = root
+		}
+	}
+}
+
+# Remember the Administration on the primary title, so succession can read it even after
+# the realm has passed to someone else (faction demands).
+fob_administration_record_effect = {
+	primary_title = {
+		if = {
+			limit = { root = { has_realm_law = fob_administration_dynastic_law } }
+			set_variable = { name = fob_administration value = flag:dynastic }
+		}
+		else_if = {
+			limit = { root = { has_realm_law = fob_administration_meritocratic_law } }
+			set_variable = { name = fob_administration value = flag:meritocratic }
+		}
+		else = {
+			set_variable = { name = fob_administration value = flag:balanced }
+		}
+	}
+}
+
+# Remove every lasting effect an Administration placed on the realm.
+fob_administration_clear_effect = {
+	if = {
+		limit = { has_character_modifier = fob_administration_dynastic_upkeep_modifier }
+		remove_character_modifier = fob_administration_dynastic_upkeep_modifier
+	}
+	if = {
+		limit = { has_character_modifier = fob_administration_dynastic_ruler_modifier }
+		remove_character_modifier = fob_administration_dynastic_ruler_modifier
+	}
+	if = {
+		limit = { has_character_modifier = fob_administration_meritocratic_ruler_modifier }
+		remove_character_modifier = fob_administration_meritocratic_ruler_modifier
+	}
+	if = {
+		limit = { has_character_modifier = fob_administration_balanced_ruler_modifier }
+		remove_character_modifier = fob_administration_balanced_ruler_modifier
+	}
+	if = {
+		limit = { has_character_modifier = fob_administration_balanced_upkeep_modifier }
+		remove_character_modifier = fob_administration_balanced_upkeep_modifier
+	}
+	every_vassal = {
+		limit = { has_character_modifier = fob_administration_efficient_governor_modifier }
+		remove_character_modifier = fob_administration_efficient_governor_modifier
+	}
+}
+
+# Re-apply the lasting effects of the current Administration. Run yearly after clearing;
+# durations are a little over a year so anything that leaves the realm loses them on its own.
+fob_administration_apply_effect = {
+	if = {
+		limit = { has_realm_law = fob_administration_dynastic_law }
+		add_character_modifier = {
+			modifier = fob_administration_dynastic_ruler_modifier
+			days = 400
+		}
+		if = {
+			limit = { fob_administration_imperial_house_governor_count > 0 }
+			add_character_modifier = {
+				modifier = fob_administration_dynastic_upkeep_modifier
+				days = 400
+			}
+		}
+	}
+	else_if = {
+		limit = { has_realm_law = fob_administration_meritocratic_law }
+		add_character_modifier = {
+			modifier = fob_administration_meritocratic_ruler_modifier
+			days = 400
+		}
+		every_vassal = {
+			limit = {
+				is_governor = yes
+				governor_efficiency > 1
+			}
+			add_character_modifier = {
+				modifier = fob_administration_efficient_governor_modifier
+				days = 400
+			}
+		}
+		# Governors may come to serve the realm faithfully.
+		every_vassal = {
+			limit = { fob_administration_can_become_loyal_trigger = yes }
+			random = {
+				chance = fob_administration_loyal_chance
+				add_trait = loyal
+			}
+		}
+	}
+	else = {
+		add_character_modifier = {
+			modifier = fob_administration_balanced_ruler_modifier
+			days = 400
+		}
+		if = {
+			limit = { fob_administration_dynasty_landed_vassal_count > 0 }
+			add_character_modifier = {
+				modifier = fob_administration_balanced_upkeep_modifier
+				days = 400
+			}
+		}
+	}
+}
+
+# Claims handed out when the ruler changes. The caller saves:
+#   scope:fob_admin_title   the realm's primary title (carries var:fob_administration)
+#   scope:fob_old_ruler     the ruler who is leaving
+#   scope:fob_realm_ruler   whose vassals are looked at (the new ruler)
+#   scope:fob_successor     who takes the title (never given a claim)
+fob_administration_succession_claims_effect = {
+	scope:fob_admin_title = {
+		# Dynastic: every vassal of the old ruler's house
+		if = {
+			limit = {
+				var:fob_administration ?= flag:dynastic
+				exists = scope:fob_old_ruler.house
+			}
+			scope:fob_realm_ruler = {
+				every_vassal = {
+					limit = {
+						house ?= scope:fob_old_ruler.house
+						fob_administration_claim_candidate_trigger = yes
+					}
+					add_unpressed_claim = scope:fob_admin_title
+				}
+			}
+		}
+		# Unbiased: the runners-up for the title, as in the original Fate of Byzantium
+		else_if = {
+			limit = { var:fob_administration ?= flag:balanced }
+			ordered_title_heir = {
+				limit = { fob_administration_claim_candidate_trigger = yes }
+				order_by = "appointment_candidate_score(scope:fob_admin_title)"
+				check_range_bounds = no
+				max = fob_administration_balanced_claimants
+				add_unpressed_claim = scope:fob_admin_title
+			}
+		}
+		# Meritocratic: the governors with the highest efficiency
+		else_if = {
+			limit = { var:fob_administration ?= flag:meritocratic }
+			scope:fob_realm_ruler = {
+				ordered_vassal = {
+					limit = {
+						is_governor = yes
+						fob_administration_claim_candidate_trigger = yes
+					}
+					order_by = governor_efficiency
+					check_range_bounds = no
+					max = fob_administration_meritocratic_claimants
+					add_unpressed_claim = scope:fob_admin_title
+				}
+			}
+		}
+	}
+}

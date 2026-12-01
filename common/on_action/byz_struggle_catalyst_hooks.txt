@@ -1,0 +1,142 @@
+﻿# Fate of Byzantium 1.2: event-driven struggle catalysts (optimism -> decline).
+# Each hooks a vanilla on_action through `on_actions` only, so no vanilla definition is overridden.
+
+on_war_started = {
+	on_actions = {
+		byz_struggle_on_war_started
+	}
+}
+
+on_death = {
+	on_actions = {
+		byz_struggle_on_death
+	}
+}
+
+on_title_gain = {
+	on_actions = {
+		byz_struggle_on_title_gain
+	}
+}
+
+yearly_playable_pulse = {
+	on_actions = {
+		byz_struggle_treasury_embezzled
+	}
+}
+
+# A faction (or rebel) war is declared against the emperor.
+# scope:attacker / scope:defender / scope:war as in CB on_declaration.
+byz_struggle_on_war_started = {
+	trigger = {
+		exists = struggle:fate_of_byzantium
+		exists = title:e_byzantium.holder
+		scope:defender = title:e_byzantium.holder
+		scope:war = { using_civil_war_cb_trigger = yes }
+	}
+	effect = {
+		struggle:fate_of_byzantium = {
+			if = {
+				limit = { phase_has_catalyst = catalyst_byz_faction_war_declared }
+				activate_struggle_catalyst = {
+					catalyst = catalyst_byz_faction_war_declared
+					character = scope:attacker
+				}
+			}
+		}
+	}
+}
+
+# The emperor is murdered. root = the dying character.
+byz_struggle_on_death = {
+	trigger = {
+		exists = struggle:fate_of_byzantium
+		has_title = title:e_byzantium
+		OR = {
+			death_reason = death_murder
+			death_reason = death_murder_known
+			death_reason = death_murder_feast
+			death_reason = death_poison
+			death_reason = death_assassination
+			death_reason = death_assassinated_by_soldiers
+			death_reason = death_plotting
+			death_reason = death_mysterious
+		}
+	}
+	effect = {
+		save_scope_as = murdered_emperor
+		struggle:fate_of_byzantium = {
+			if = {
+				limit = { phase_has_catalyst = catalyst_byz_emperor_murdered }
+				activate_struggle_catalyst = {
+					catalyst = catalyst_byz_emperor_murdered
+					character = scope:murdered_emperor
+				}
+			}
+		}
+	}
+}
+
+# The emperor's realm grows by a county. root = new holder, scope:title = title gained.
+byz_struggle_on_title_gain = {
+	trigger = {
+		exists = struggle:fate_of_byzantium
+		scope:title.tier = tier_county
+		exists = title:e_byzantium.holder
+		OR = {
+			this = title:e_byzantium.holder
+			top_liege ?= title:e_byzantium.holder
+		}
+		# A county moving between two of the emperor's own vassals is not growth
+		NOR = {
+			scope:previous_holder ?= title:e_byzantium.holder
+			scope:previous_holder.top_liege ?= title:e_byzantium.holder
+		}
+	}
+	effect = {
+		title:e_byzantium.holder = { save_scope_as = byz_emperor }
+		struggle:fate_of_byzantium = {
+			if = {
+				limit = { phase_has_catalyst = catalyst_byz_realm_county_gained }
+				activate_struggle_catalyst = {
+					catalyst = catalyst_byz_realm_county_gained
+					character = scope:byz_emperor
+				}
+			}
+		}
+	}
+}
+
+# A governor of the emperor has embezzled or skimmed from the imperial treasury in the last year.
+# Vanilla marks both: ep3_emperor_yearly.2200 (embezzling governor, 10y character modifier) and the
+# diarch Skim the Coffers interaction (5y county modifier). Fires once per culprit per mark.
+# root = playable character (yearly_playable_pulse).
+byz_struggle_treasury_embezzled = {
+	trigger = {
+		exists = struggle:fate_of_byzantium
+		exists = title:e_byzantium.holder
+		top_liege ?= title:e_byzantium.holder
+		NOT = { this = title:e_byzantium.holder }
+		NOT = { has_character_flag = byz_struggle_embezzlement_counted }
+		OR = {
+			has_character_modifier = ep3_emperor_yearly_2200_embezzling_modifier
+			any_held_county = { diarch_syphon_treasury_embezzlement_modifiers_trigger = yes }
+		}
+	}
+	effect = {
+		add_character_flag = {
+			flag = byz_struggle_embezzlement_counted
+			years = 5
+		}
+		save_scope_as = byz_embezzler
+		struggle:fate_of_byzantium = {
+			if = {
+				limit = { phase_has_catalyst = catalyst_byz_imperial_treasury_embezzled }
+				activate_struggle_catalyst = {
+					catalyst = catalyst_byz_imperial_treasury_embezzled
+					character = scope:byz_embezzler
+				}
+			}
+		}
+	}
+}

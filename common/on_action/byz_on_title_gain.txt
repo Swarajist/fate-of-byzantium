@@ -1,7 +1,6 @@
 ﻿on_title_gain = {
 	on_actions = {
 		sultan_of_rum_trait
-		admin_succession_runner_up_add_claim
 	}
 }
 
@@ -26,33 +25,6 @@ sultan_of_rum_trait = {
 				is_independent_ruler = yes
 			}
 			add_sultan_rum_trait_effect = yes
-		}
-	}
-}
-
-admin_succession_runner_up_add_claim = {
-	effect = {
-		if = {
-			limit = {
-				# if the title is an Empire admin title
-				scope:title = { empire_or_higher_title_uses_succession_law = yes }
-			}
-			scope:title = {
-				ordered_title_heir = {
-					order_by = "appointment_candidate_score(scope:title)"
-					check_range_bounds = no
-					max = additional_succession_claims_total
-					if = {
-						limit = {
-							NOR = {
-								has_title = scope:title
-								has_claim_on = scope:title
-							}
-						}
-						add_unpressed_claim = scope:title
-					}
-				}
-			}
 		}
 	}
 }

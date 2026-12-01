@@ -1,0 +1,38 @@
+﻿# Fate of Byzantium: Administration laws. Only ever changed by fob_administration_update_effect.
+# The Change Law window can be opened to see every option and why it is or isn't in force,
+# but can_pass always fails: the law follows the governors, never the ruler's choice.
+# Effects are applied by common/scripted_effects/fob_administration_effects.txt.
+# The Unbiased Administration keeps its original key, fob_administration_balanced_law.
+
+fob_administration_dynastic_law = {
+	law_group_type = fob_administration_laws
+	index = 0
+	flag = fob_administration_dynastic
+
+	can_pass = { fob_administration_cannot_be_chosen_trigger = yes }
+	should_start_with = { fob_administration_is_dynastic_trigger = yes }
+	requires_approve = { always = no }
+	ai_will_do = { value = 0 }
+}
+
+fob_administration_balanced_law = {
+	law_group_type = fob_administration_laws
+	index = 1
+	flag = fob_administration_balanced
+
+	can_pass = { fob_administration_cannot_be_chosen_trigger = yes }
+	should_start_with = { fob_administration_is_balanced_trigger = yes }
+	requires_approve = { always = no }
+	ai_will_do = { value = 0 }
+}
+
+fob_administration_meritocratic_law = {
+	law_group_type = fob_administration_laws
+	index = 2
+	flag = fob_administration_meritocratic
+
+	can_pass = { fob_administration_cannot_be_chosen_trigger = yes }
+	should_start_with = { fob_administration_is_meritocratic_trigger = yes }
+	requires_approve = { always = no }
+	ai_will_do = { value = 0 }
+}
